@@ -562,11 +562,11 @@ wheels = [
 
 [[package]]
 name = "cachetools"
-version = "8.0.3"
+version = "8.0.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/de/4a/e1204e16df86b6381abdba73cde2e59cda5fbedb110400f335c5dd86fade/cachetools-8.0.3.tar.gz", hash = "sha256:79245d0d90464e29355f13658cd769e57d98ed06242d3c6fbd71796ca0938ef9", size = 52573, upload-time = "2026-11-25T20:20:22.608Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz", hash = "sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300", size = 55050, upload-time = "2026-12-01T22:56:24.833Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/31/48/50e8de023394349623d6065fd4a8d2a52cc5cc06d9ac96d0e765a5bf556c/cachetools-8.0.3-py3-none-any.whl", hash = "sha256:08bc12eeb7c7ab68abbe2d64d07fd7923ff532e32ff04ae27d22add1c5e8a5f9", size = 19606, upload-time = "2026-11-25T20:20:21.354Z" },
+    { url = "https://files.pythonhosted.org/packages/57/5b/ccd719f903d8b6afef153162b51d90fb39fd3fa839203f717b61b6bf1594/cachetools-8.0.5-py3-none-any.whl", hash = "sha256:bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6", size = 19843, upload-time = "2026-12-01T22:56:23.294Z" },
 ]
 
 [[package]]
@@ -1012,7 +1012,7 @@ wheels = [
 
 [[package]]
 name = "hass-nabucasa"
-version = "2.9.0"
+version = "2.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "acme" },
@@ -1033,9 +1033,9 @@ dependencies = [
     { name = "webrtc-models" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f6/99/a235e555f765f65bba3bd50b392ba4933197d9495d4130bdd69949a02e4e/hass_nabucasa-2.9.0.tar.gz", hash = "sha256:b9372eab79c51d734ea7b2fa51974893018f60ffdcd9f71462550adcf266f1e5", size = 153890, upload-time = "2026-11-23T12:25:12.033Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/80/9f/be99c6dd66dbe1ffb77f7f902915322c0147e393ee61cb3c1de6324f91f6/hass_nabucasa-2.9.1.tar.gz", hash = "sha256:41f640fbba4a82da2b7de68902af7d8fa631ff9a04008c901a8ad12dd3b68173", size = 154770, upload-time = "2026-11-30T09:14:29.828Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/97/1e/3dbe29feb20c1e0fd3f8da5d81b4e4b4cbe0d78d91e470ffbfcc762d9f19/hass_nabucasa-2.9.0-py3-none-any.whl", hash = "sha256:99999d097fb7c01fc6b71a47670ad1e3858892e235bdae2c66001bcb3bea5525", size = 104175, upload-time = "2026-11-23T12:25:10.568Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/06/4153f36ebacc8ff058d55eb8360c8cf13d4cfab008c13c6636c7f6074e9c/hass_nabucasa-2.9.1-py3-none-any.whl", hash = "sha256:32fce895689b58933db91f45b655ba54f1362e7995ffeac9bd48c12ea1edca9c", size = 104395, upload-time = "2026-11-30T09:14:28.183Z" },
 ]
 
 [[package]]
@@ -1052,7 +1052,7 @@ wheels = [
 
 [[package]]
 name = "homeassistant"
-version = "2026.12.0b0"
+version = "2026.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiodns" },
@@ -1106,9 +1106,9 @@ dependencies = [
     { name = "yarl" },
     { name = "zeroconf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0a/0b/2b61b2de0431cd9157c6eca080884a10c3d17e7e2d126ad709302385beaa/homeassistant-2026.12.0b0.tar.gz", hash = "sha256:a58c04fa98b9d0ccadbcdab64b6d843b7a0448fce92778517d54360a31e1e522", size = 44056084, upload-time = "2026-11-25T18:39:01.563Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/ba/1e6e35c3287d929f28b43c356e2304d74d9fd5695322a87c48146a46b615/homeassistant-2026.12.0.tar.gz", hash = "sha256:6d43f624e72ece375d844c640a4f8e1a15869f29f65215f2b7503ba7043249df", size = 44907424, upload-time = "2026-12-02T19:19:45.705Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/eb/736d1f0b0bafd40c0e29fa0527123b50ece62616af50c6b42324405a4805/homeassistant-2026.12.0b0-py3-none-any.whl", hash = "sha256:14a69466765de5be63da96de46482e3d67d83c42d363b6d1aef49f04efcc4438", size = 70606021, upload-time = "2026-11-25T18:38:53.437Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/82/7401c08f2157720a61d6273bfd6ad314567a1cc1584db4dd82f0f31464ab/homeassistant-2026.12.0-py3-none-any.whl", hash = "sha256:e7ed81f2a9e6176b7258ba1866291a6577a9dc1ae44ce191d6be512fe2dc232c", size = 71669283, upload-time = "2026-12-02T19:19:38.28Z" },
 ]
 
 [[package]]
@@ -1665,19 +1665,20 @@ wheels = [
 
 [[package]]
 name = "prek"
-version = "0.5.11"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/19/0d/8f661ef91334d8afe883a51f586628bb0a18c5077b39dc7c2754bc5335da/prek-0.5.11.tar.gz", hash = "sha256:99c8363ca07b881dc49cf71eb3c362670c95d0d554fc375ceee0245548081829", size = 619436, upload-time = "2026-11-16T06:42:02.693Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/05/61/7741de843f618abf4804f0d58147647f94adea640b1ad4046f3dab6492fc/prek-0.6.0.tar.gz", hash = "sha256:246a582b750d3fd0a7137e28c362585f70940cdcf120b5883186f454090a04cb", size = 641996, upload-time = "2026-12-01T12:09:32.858Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/33/b56b4898fe9a81e250d31e39cce0ae5705ee07609aa5f013cd22cfd781bc/prek-0.5.11-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:95da482d8f1d3323beea219e95b6bbe31a27d3b14943148d3c4eac94e9f7d7ee", size = 5916762, upload-time = "2026-11-16T06:41:46.081Z" },
-    { url = "https://files.pythonhosted.org/packages/ad/24/ef97844954e5a89c79de675d22fad0aa549db21c32226dde4a12eef5da6b/prek-0.5.11-py3-none-macosx_11_0_arm64.whl", hash = "sha256:2e530bd4c8975c6ac6eae20c70fa54c50714d56279040cc3c2b0bce279c0c84e", size = 5565126, upload-time = "2026-11-16T06:41:48.031Z" },
-    { url = "https://files.pythonhosted.org/packages/15/53/57e487d315e1fe7b1b11b1df01233f3c9cda14502f61ba76c34991d80358/prek-0.5.11-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.musllinux_1_1_aarch64.whl", hash = "sha256:1cce91fe6524e1b2dfc4e5f40353caa0b62e2db9ae4b2bab314958027663a712", size = 5699656, upload-time = "2026-11-16T06:41:49.768Z" },
-    { url = "https://files.pythonhosted.org/packages/19/25/96988fbaf7bb960028fc4161ed734d0950bfda720c37206b3c6d07e044c4/prek-0.5.11-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:c343b4e40e5aa5851fd0526c49ad8f52c4c688cde848fa95f57db91c15c67215", size = 6130515, upload-time = "2026-11-16T06:41:51.727Z" },
-    { url = "https://files.pythonhosted.org/packages/02/f0/35e94ecd6eab935705e68cfb33af06d27db4693a49214171a9adfcecb756/prek-0.5.11-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ca78936abfb2793ba9d6b9b4ac0e4eb13189bcfabd16d94c29aa573963bac87f", size = 5991609, upload-time = "2026-11-16T06:41:53.625Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/44/a63b178a08d5bca1f4cfdef7305344195015fb6d5ff19be514b3a8a24f52/prek-0.5.11-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:c90b274d8eb35f28d6b70907b9d757072e20dccde1bdb7d19eeb85aac9c37ee3", size = 5682010, upload-time = "2026-11-16T06:41:55.592Z" },
-    { url = "https://files.pythonhosted.org/packages/f2/d6/0c8f2770bf03408e6c35ebea6e858d2f33d0e4037562a8f6092f73fd4223/prek-0.5.11-py3-none-musllinux_1_1_x86_64.whl", hash = "sha256:e5cbd96ed40c04a7909d98a9b8cd1d38e8e63d52e97932f09e1733b9f51bd6ac", size = 6146351, upload-time = "2026-11-16T06:41:57.479Z" },
-    { url = "https://files.pythonhosted.org/packages/06/a5/88d4df7a4cd2d53626031beb3be69017b688a9e13828d0e8c6e1c1c3aae2/prek-0.5.11-py3-none-win_amd64.whl", hash = "sha256:96503d57ea00e3f2b10942b340031396c7956b602ebb3719d090a401653800da", size = 5570867, upload-time = "2026-11-16T06:41:59.119Z" },
-    { url = "https://files.pythonhosted.org/packages/ae/d1/e502bce18ae966dbf4c8a11ceb4157bde87da0bd0ee1d47bcecc0fe6cca0/prek-0.5.11-py3-none-win_arm64.whl", hash = "sha256:e74faafdaf9512580c5d0fefa2891d5a092f92a4ff4e996cae6869922d830e32", size = 5515058, upload-time = "2026-11-16T06:42:01.215Z" },
+    { url = "https://files.pythonhosted.org/packages/04/0a/e788dd6623444b9dc233901c9b284037dc1c18ad8940374de191663762a5/prek-0.6.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:1f7b5acc4178bc7b1c2dbade630700dad1fc991adbf442ba647a9be4811848d7", size = 6063007, upload-time = "2026-12-01T12:09:16.663Z" },
+    { url = "https://files.pythonhosted.org/packages/c6/44/dfd4e1774f40c31e50e103548719adc3ed5a8a30b675d66930cda778255e/prek-0.6.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:2317331597a7de56fb9ed558dcd29cf013f8b71c2260154256c6a4296c5171fa", size = 5703565, upload-time = "2026-12-01T12:09:18.663Z" },
+    { url = "https://files.pythonhosted.org/packages/96/67/8386d665cbb7c6eaf7146d140ab2791d6706ea06ab4ee82a908a7a75a1a0/prek-0.6.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.musllinux_1_1_aarch64.whl", hash = "sha256:376ea7edaa615ffd2793028dee2fa61e780e58779e332552694c145b8d5f4839", size = 5813003, upload-time = "2026-12-01T12:09:20.454Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/de/681a7bf74ac1b7af157fd8017ee81053d8e66611b958aa6802e7e1ec6079/prek-0.6.0-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:98a2bd9621ec15ce5229ae8cfcae600ce24a8a0b85267f8241f090ce54c55494", size = 6326445, upload-time = "2026-12-01T12:09:22.376Z" },
+    { url = "https://files.pythonhosted.org/packages/79/64/aeabfabb891ddb7e0a61681c0a6d67f061192f4ee095459d51572e23ecc6/prek-0.6.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:71c2891a16b5d775c6e0a6e7f13b7b2508e1e1ea1e22f5a06edbcd3a52b0dae4", size = 6140293, upload-time = "2026-12-01T12:09:23.914Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/d0/6d603dba35f9d2c5c82c77181b3c3c91bec656f45d29011592a65830ca16/prek-0.6.0-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:77d5dd9714ce417d8ac0cb114fa61b3710f14697ac10a49dfdd01024cf417ae1", size = 5821759, upload-time = "2026-12-01T12:09:25.553Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/77/2aff6173cde9e9313c9b28e85c4a47e22b5d358255f0a9e0a2f56a3e6219/prek-0.6.0-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:c04eed68ac48cb8456890adb5e647a86ef36124ed8fd924a2904206cfbee0649", size = 5601427, upload-time = "2026-12-01T12:09:27.059Z" },
+    { url = "https://files.pythonhosted.org/packages/74/63/7cc8a8d564a946f10c69d6b09cd0a7f3e17edf2bf3b06efc0864911fff15/prek-0.6.0-py3-none-musllinux_1_1_x86_64.whl", hash = "sha256:c9d513f02c4a16000f13fbf9a1277dd9849498bd3955413392a1987b7fc70633", size = 6267684, upload-time = "2026-12-01T12:09:28.608Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/b9/f68347dcd54893580241c63c3c3b645f6b9484fbe57203ca8d73b7ebbc99/prek-0.6.0-py3-none-win_amd64.whl", hash = "sha256:f521f6394d0230ebda0ccb38c5b0aeddce343b6ada376ac3475c32eefc4c4b33", size = 5713124, upload-time = "2026-12-01T12:09:30.072Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/15/83485ec3877adb1a53f38fcb898788eb4a664ba98177cb05c9ea276a9ba3/prek-0.6.0-py3-none-win_arm64.whl", hash = "sha256:9c9aebbcae8255634bd3b1089741fc373c7f2c0830615877c3b477a971d5dbd8", size = 5667480, upload-time = "2026-12-01T12:09:31.423Z" },
 ]
 
 [[package]]
@@ -2054,7 +2055,7 @@ wheels = [
 
 [[package]]
 name = "pytest-homeassistant"
-version = "2026.12.0b0"
+version = "2026.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bleak-retry-connector" },
@@ -2071,9 +2072,9 @@ dependencies = [
     { name = "respx" },
     { name = "syrupy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/82/87/08c6cbee6dbe983972c13dafda962be77ab12e1c10c94eb4b17175bdb81b/pytest_homeassistant-2026.12.0b0.tar.gz", hash = "sha256:2592861173286b1d2fbfe1c4605d24c64a76def8edaab70abf645f573240c406", size = 133380, upload-time = "2026-11-25T18:39:10.296Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bb/d7/28a530cc26fe0be23476bdd3f3751f0c876324f56b1a787644d4abc44167/pytest_homeassistant-2026.12.0.tar.gz", hash = "sha256:308e6f8fa6efbbba1dcd4d6775db8b99b78e77abb56ee298645865bd022bfee6", size = 133343, upload-time = "2026-12-02T19:19:53.588Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/eb/0b/d02e5acf831614ee1ddb4dd0e492e0ee438189a0ede8fc6a6d093d315d82/pytest_homeassistant-2026.12.0b0-py3-none-any.whl", hash = "sha256:db2ddd04682e39cef36d156041c5947f5999487a9f26e3761471bf8fee0c09fe", size = 182003, upload-time = "2026-11-25T18:38:59.001Z" },
+    { url = "https://files.pythonhosted.org/packages/82/f5/450d1a7029ecd3b4b7198f6b59c407d84bb6612dfc23955a6105e2617b6f/pytest_homeassistant-2026.12.0-py3-none-any.whl", hash = "sha256:29a6eb9b72a95b5e6b5ac13941194a44d27b283190ae904eb8ac2be5dacfb2ea", size = 181987, upload-time = "2026-12-02T19:19:44.037Z" },
 ]
 
 [[package]]
