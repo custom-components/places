@@ -1,0 +1,181 @@
+{
+  "title": "Places: sensor de OpenStreetMap",
+  "config": {
+    "error": {
+      "unknown": "Error inesperado",
+      "bracket_mismatch": "El número de corchetes o paréntesis no coincide en las opciones de visualización avanzadas",
+      "invalid_characters": "Caracteres no válidos en las opciones de visualización avanzadas",
+      "invalid_syntax": "Sintaxis no válida en las opciones de visualización avanzadas",
+      "invalid_option": "Opción no válida en las opciones de visualización avanzadas"
+    },
+    "step": {
+      "user": {
+        "title": "Places: sensor de OpenStreetMap",
+        "data": {
+          "name": "Nombre del sensor",
+          "devicetracker_id": "ID de la entidad seguida",
+          "home_zone": "Zona de casa",
+          "options": "Opciones de visualización",
+          "map_provider": "Proveedor de mapas",
+          "map_zoom": "Zoom del mapa",
+          "api_key": "Correo electrónico que se usará como clave de API de OpenStreetMap (opcional)",
+          "language": "Idioma (opcional)",
+          "use_gps_accuracy": "Usar precisión del GPS",
+          "extended_attr": "Habilitar atributos extendidos",
+          "show_time": "Mostrar la hora de la última actualización al final del estado '(since xx:yy)'",
+          "date_format": "Formato de fecha que se muestra al final del estado si no ha cambiado en >24h"
+        },
+        "description": "Crea un sensor nuevo\nConsulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
+        "data_description": {
+          "options": "Consulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
+          "extended_attr": "Crea un sensor de diagnóstico de datos extendidos y obtiene los detalles de OSM y los datos de Wikidata sin procesar. Si está deshabilitado, el sensor se elimina y se omiten las consultas adicionales.",
+          "use_gps_accuracy": "Hasta que el rastreador de origen informe de una precisión GPS positiva, 0 significa que no se ha informado de la precisión. A partir de entonces, con lecturas de 0 se omite la actualización hasta que se registren cinco desplazamientos consecutivos de más de 10 m cada uno. Con precisión positiva, un desplazamiento inferior al mayor valor entre la precisión GPS y 10 m se considera ausencia de movimiento. Si la entidad rastreada cambia de zona, el umbral es de 10 m."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "force_update": {
+        "name": "Forzar actualización"
+      }
+    },
+    "select": {
+      "map_provider": {
+        "name": "Proveedor de mapas"
+      }
+    },
+    "switch": {
+      "show_last_updated": {
+        "name": "Mostrar última actualización"
+      }
+    },
+    "text": {
+      "display_options": {
+        "name": "Opciones de visualización"
+      }
+    },
+    "sensor": {
+      "place_name": {
+        "name": "Nombre del lugar"
+      },
+      "zone_name": {
+        "name": "Nombre de la zona"
+      },
+      "city": {
+        "name": "Ciudad"
+      },
+      "state": {
+        "name": "Estado o región"
+      },
+      "direction_of_travel": {
+        "name": "Dirección de desplazamiento"
+      },
+      "map_link": {
+        "name": "Enlace del mapa"
+      },
+      "distance_from_home": {
+        "name": "Distancia desde casa"
+      },
+      "distance_traveled": {
+        "name": "Distancia recorrida"
+      },
+      "country": {
+        "name": "País"
+      },
+      "country_code": {
+        "name": "Código de país"
+      },
+      "street_number": {
+        "name": "Número de la calle"
+      },
+      "street": {
+        "name": "Calle"
+      },
+      "route_number": {
+        "name": "Número de carretera"
+      },
+      "neighborhood": {
+        "name": "Barrio"
+      },
+      "postal_town": {
+        "name": "Localidad postal"
+      },
+      "postal_code": {
+        "name": "Código postal"
+      },
+      "county": {
+        "name": "Condado"
+      },
+      "state_abbr": {
+        "name": "Abreviatura del estado o región"
+      },
+      "place_type": {
+        "name": "Tipo de lugar"
+      },
+      "place_category": {
+        "name": "Categoría del lugar"
+      },
+      "zone": {
+        "name": "Zona"
+      },
+      "latitude": {
+        "name": "Latitud"
+      },
+      "longitude": {
+        "name": "Longitud"
+      },
+      "gps_accuracy": {
+        "name": "Precisión del GPS"
+      },
+      "last_changed": {
+        "name": "Último cambio"
+      },
+      "last_updated": {
+        "name": "Última actualización"
+      },
+      "osm_id": {
+        "name": "ID de OSM"
+      },
+      "osm_type": {
+        "name": "Tipo de OSM"
+      },
+      "extended_data": {
+        "name": "Datos extendidos"
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "unknown": "Error inesperado",
+      "bracket_mismatch": "El número de corchetes o paréntesis no coincide en las opciones de visualización avanzadas",
+      "invalid_characters": "Caracteres no válidos en las opciones de visualización avanzadas",
+      "invalid_syntax": "Sintaxis no válida en las opciones de visualización avanzadas",
+      "invalid_option": "Opción no válida en las opciones de visualización avanzadas"
+    },
+    "step": {
+      "init": {
+        "title": "Places: sensor de OpenStreetMap",
+        "data": {
+          "devicetracker_id": "ID de la entidad seguida",
+          "home_zone": "Zona de casa",
+          "options": "Opciones de visualización",
+          "map_provider": "Proveedor de mapas",
+          "map_zoom": "Zoom del mapa",
+          "api_key": "Correo electrónico que se usará como clave de API de OpenStreetMap (opcional)",
+          "language": "Idioma (opcional)",
+          "use_gps_accuracy": "Usar precisión del GPS",
+          "extended_attr": "Habilitar atributos extendidos",
+          "show_time": "Mostrar la hora de la última actualización al final del estado '(since xx:yy)'",
+          "date_format": "Formato de fecha que se muestra al final del estado si no ha cambiado en >24h"
+        },
+        "description": "**Actualizando sensor:&nbsp;{sensor_name}**\nConsulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
+        "data_description": {
+          "options": "Consulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
+          "extended_attr": "Crea un sensor de diagnóstico de datos extendidos y obtiene los detalles de OSM y los datos de Wikidata sin procesar. Si está deshabilitado, el sensor se elimina y se omiten las consultas adicionales.",
+          "use_gps_accuracy": "Hasta que el rastreador de origen informe de una precisión GPS positiva, 0 significa que no se ha informado de la precisión. A partir de entonces, con lecturas de 0 se omite la actualización hasta que se registren cinco desplazamientos consecutivos de más de 10 m cada uno. Con precisión positiva, un desplazamiento inferior al mayor valor entre la precisión GPS y 10 m se considera ausencia de movimiento. Si la entidad rastreada cambia de zona, el umbral es de 10 m."
+        }
+      }
+    }
+  }
+}
