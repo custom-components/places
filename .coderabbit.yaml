@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+inheritance: false
+reviews:
+  profile: assertive
+  auto_review:
+    enabled: true
+    drafts: false
+    # Review each PR once. Comment `@coderabbitai review` to review later pushes.
+    auto_incremental_review: false
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "prek-autoupdate-bot"
+    # Release Please opens its PRs from a maintainer's account, so match the title.
+    ignore_title_keywords:
+      - "chore(main): release"
+  path_filters:
+    - "!uv.lock"
+  path_instructions:
+    - path: "custom_components/places/**/*.py"
+      instructions: Follow CODING_STANDARDS.md and GLOSSARY.md.
