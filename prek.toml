@@ -58,9 +58,10 @@ rev = "v10.5.0"
 
 [[repos.hooks]]
 id = "cspell"
-files = "(?:\\.md$|custom_components/places/translations/(?:cs|en|it|ru|sk|uk)\\.json$)"
+files = "(?:\\.md$|custom_components/places/translations/(?:cs|en|es|it|ru|sk|uk)\\.json$)"
 additional_dependencies = [
   "@cspell/dict-cs-cz@3.0.8",
+  "@cspell/dict-es-es@3.0.10",
   "@cspell/dict-it-it@3.1.6",
   "@cspell/dict-ru_ru@2.3.2",
   "@cspell/dict-sk-sk@1.1.7",

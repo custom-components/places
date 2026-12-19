@@ -3,6 +3,7 @@ allowCompoundWords = false
 caseSensitive = false
 import = [
     "@cspell/dict-cs-cz/cspell-ext.json",
+    "@cspell/dict-es-es/cspell-ext.json",
     "@cspell/dict-it-it/cspell-ext.json",
     "@cspell/dict-ru_ru/cspell-ext.json",
     "@cspell/dict-sk-sk/cspell-ext.json",
@@ -52,6 +53,10 @@ language = "cs,en"
 [[overrides]]
 filename = "**/custom_components/places/translations/en.json"
 language = "en"
+
+[[overrides]]
+filename = "**/custom_components/places/translations/es.json"
+language = "es,en"
 
 [[overrides]]
 filename = "**/custom_components/places/translations/it.json"
