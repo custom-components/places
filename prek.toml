@@ -58,6 +58,8 @@ rev = "v10.5.0"
 
 [[repos.hooks]]
 id = "cspell"
+# Basque (`eu`) is intentionally not checked. `@cspell/dict-eu` misses many valid
+# inflected forms, so it would need a growing allowlist of correct words.
 files = "(?:\\.md$|custom_components/places/translations/(?:cs|en|es|it|ru|sk|uk)\\.json$)"
 additional_dependencies = [
   "@cspell/dict-cs-cz@3.0.8",

@@ -1,0 +1,181 @@
+{
+  "title": "Places: OpenStreetMap sentsorea",
+  "config": {
+    "error": {
+      "unknown": "Ustekabeko errorea",
+      "bracket_mismatch": "Kortxete edo parentesi kopuruak ez datoz bat bistaratze-aukera aurreratuetan",
+      "invalid_characters": "Karaktere baliogabeak bistaratze-aukera aurreratuetan",
+      "invalid_syntax": "Sintaxi baliogabea bistaratze-aukera aurreratuetan",
+      "invalid_option": "Aukera baliogabea bistaratze-aukera aurreratuetan"
+    },
+    "step": {
+      "user": {
+        "title": "Places: OpenStreetMap sentsorea",
+        "data": {
+          "name": "Sentsorearen izena",
+          "devicetracker_id": "Jarraitzen den entitatearen IDa",
+          "home_zone": "Etxeko zona",
+          "options": "Bistaratze-aukerak",
+          "map_provider": "Mapa-hornitzailea",
+          "map_zoom": "Maparen zooma",
+          "api_key": "OpenStreetMap API gako gisa erabiliko den helbide elektronikoa (aukerakoa)",
+          "language": "Hizkuntza (aukerakoa)",
+          "use_gps_accuracy": "Erabili GPSaren zehaztasuna",
+          "extended_attr": "Gaitu atributu hedatuak",
+          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(since xx:yy)'",
+          "date_format": "Egoeraren amaieran erakutsiko den data-formatua, >24h aldatu ez denean"
+        },
+        "description": "Sortu sentsore berri bat\nIkus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
+        "data_description": {
+          "options": "Ikus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
+          "extended_attr": "Sortu datu hedatuen diagnostiko-sentsore bat eta eskuratu OSM xehetasun / Wikidata datu gordinak. Desgaituta dagoenean, sentsorea kendu egiten da eta bilaketa gehigarriak saltatu egiten dira.",
+          "use_gps_accuracy": "Jatorrizko jarraipen-entitate batek GPSaren zehaztasun-balio positibo bat jakinarazi arte, 0 balioak esan nahi du zehaztasunik ez dela jakinarazi. Hortik aurrera, 0 balioko irakurketetan ez da eguneratzen, harik eta jarraian bost irakurketatan bakoitzean 10 m baino gehiagoko desplazamendua gertatu arte. Zehaztasun positiboarekin, GPSaren zehaztasunaren eta 10 m-ren arteko balio handiena baino desplazamendu txikiagoa mugimendurik gabekotzat hartzen da. Jarraitutako entitatea zonaz aldatzen bada, atalasea 10 m da."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "force_update": {
+        "name": "Behartu eguneratzea"
+      }
+    },
+    "select": {
+      "map_provider": {
+        "name": "Mapa-hornitzailea"
+      }
+    },
+    "switch": {
+      "show_last_updated": {
+        "name": "Erakutsi azken eguneratzea"
+      }
+    },
+    "text": {
+      "display_options": {
+        "name": "Bistaratze-aukerak"
+      }
+    },
+    "sensor": {
+      "place_name": {
+        "name": "Tokiaren izena"
+      },
+      "zone_name": {
+        "name": "Zonaren izena"
+      },
+      "city": {
+        "name": "Hiria"
+      },
+      "state": {
+        "name": "Estatua edo eskualdea"
+      },
+      "direction_of_travel": {
+        "name": "Mugimenduaren norabidea"
+      },
+      "map_link": {
+        "name": "Maparen esteka"
+      },
+      "distance_from_home": {
+        "name": "Etxerainoko distantzia"
+      },
+      "distance_traveled": {
+        "name": "Egindako distantzia"
+      },
+      "country": {
+        "name": "Herrialdea"
+      },
+      "country_code": {
+        "name": "Herrialde-kodea"
+      },
+      "street_number": {
+        "name": "Kale-zenbakia"
+      },
+      "street": {
+        "name": "Kalea"
+      },
+      "route_number": {
+        "name": "Errepide-zenbakia"
+      },
+      "neighborhood": {
+        "name": "Auzoa"
+      },
+      "postal_town": {
+        "name": "Posta-herria"
+      },
+      "postal_code": {
+        "name": "Posta-kodea"
+      },
+      "county": {
+        "name": "Konderria"
+      },
+      "state_abbr": {
+        "name": "Estatuaren edo eskualdearen laburdura"
+      },
+      "place_type": {
+        "name": "Toki mota"
+      },
+      "place_category": {
+        "name": "Toki-kategoria"
+      },
+      "zone": {
+        "name": "Zona"
+      },
+      "latitude": {
+        "name": "Latitudea"
+      },
+      "longitude": {
+        "name": "Longitudea"
+      },
+      "gps_accuracy": {
+        "name": "GPSaren zehaztasuna"
+      },
+      "last_changed": {
+        "name": "Azken aldaketa"
+      },
+      "last_updated": {
+        "name": "Azken eguneratzea"
+      },
+      "osm_id": {
+        "name": "OSM IDa"
+      },
+      "osm_type": {
+        "name": "OSM mota"
+      },
+      "extended_data": {
+        "name": "Datu hedatuak"
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "unknown": "Ustekabeko errorea",
+      "bracket_mismatch": "Kortxete edo parentesi kopuruak ez datoz bat bistaratze-aukera aurreratuetan",
+      "invalid_characters": "Karaktere baliogabeak bistaratze-aukera aurreratuetan",
+      "invalid_syntax": "Sintaxi baliogabea bistaratze-aukera aurreratuetan",
+      "invalid_option": "Aukera baliogabea bistaratze-aukera aurreratuetan"
+    },
+    "step": {
+      "init": {
+        "title": "Places: OpenStreetMap sentsorea",
+        "data": {
+          "devicetracker_id": "Jarraitzen den entitatearen IDa",
+          "home_zone": "Etxeko zona",
+          "options": "Bistaratze-aukerak",
+          "map_provider": "Mapa-hornitzailea",
+          "map_zoom": "Maparen zooma",
+          "api_key": "OpenStreetMap API gako gisa erabiliko den helbide elektronikoa (aukerakoa)",
+          "language": "Hizkuntza (aukerakoa)",
+          "use_gps_accuracy": "Erabili GPSaren zehaztasuna",
+          "extended_attr": "Gaitu atributu hedatuak",
+          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(since xx:yy)'",
+          "date_format": "Egoeraren amaieran erakutsiko den data-formatua, >24h aldatu ez denean"
+        },
+        "description": "**Sentsorea eguneratzen:&nbsp;{sensor_name}**\nIkus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
+        "data_description": {
+          "options": "Ikus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
+          "extended_attr": "Sortu datu hedatuen diagnostiko-sentsore bat eta eskuratu OSM xehetasun / Wikidata datu gordinak. Desgaituta dagoenean, sentsorea kendu egiten da eta bilaketa gehigarriak saltatu egiten dira.",
+          "use_gps_accuracy": "Jatorrizko jarraipen-entitate batek GPSaren zehaztasun-balio positibo bat jakinarazi arte, 0 balioak esan nahi du zehaztasunik ez dela jakinarazi. Hortik aurrera, 0 balioko irakurketetan ez da eguneratzen, harik eta jarraian bost irakurketatan bakoitzean 10 m baino gehiagoko desplazamendua gertatu arte. Zehaztasun positiboarekin, GPSaren zehaztasunaren eta 10 m-ren arteko balio handiena baino desplazamendu txikiagoa mugimendurik gabekotzat hartzen da. Jarraitutako entitatea zonaz aldatzen bada, atalasea 10 m da."
+        }
+      }
+    }
+  }
+}
