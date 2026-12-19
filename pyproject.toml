@@ -234,7 +234,7 @@ convention = "google"
 
 [tool.codespell]
 ignore-words-list = "hass"
-skip = "custom_components/places/translations/cs.json,custom_components/places/translations/it.json,custom_components/places/translations/ru.json,custom_components/places/translations/sk.json,custom_components/places/translations/uk.json"
+skip = "custom_components/places/translations/cs.json,custom_components/places/translations/eu.json,custom_components/places/translations/it.json,custom_components/places/translations/ru.json,custom_components/places/translations/sk.json,custom_components/places/translations/uk.json"
 
 [tool.pydoclint]
 style = "google"
