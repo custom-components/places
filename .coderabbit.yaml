@@ -15,6 +15,3 @@ reviews:
       - "chore(main): release"
   path_filters:
     - "!uv.lock"
-  path_instructions:
-    - path: "custom_components/places/**/*.py"
-      instructions: Follow CODING_STANDARDS.md and GLOSSARY.md.
