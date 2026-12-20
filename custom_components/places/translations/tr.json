@@ -21,7 +21,7 @@
                     "api_key": "OpenStreetMap API Anahtarı olarak kullanılacak e-posta (isteğe bağlı)",
                     "language": "Dil (isteğe bağlı)",
                     "use_gps_accuracy": "GPS Doğruluğunu Kullan",
-                    "extended_attr": "Genişletilmiş Öznitelikleri Etkinleştir",
+                    "extended_attr": "Genişletilmiş Veriyi Etkinleştir",
                     "show_time": "Durumun sonunda son güncelleme saatini göster '(since xx:yy)'",
                     "date_format": "24 saatten uzun süre değişmediğinde durumun sonunda gösterilecek tarih biçimi"
                 },
@@ -56,7 +56,7 @@
             }
         },
         "sensor": {
-            "place_name": {"name": "Yer Adı"},
+            "place_name": {"name": "İlgi Noktası Adı"},
             "zone_name": {"name": "Bölge Adı"},
             "city": {"name": "Şehir"},
             "state": {"name": "Eyalet / İl"},
@@ -107,7 +107,7 @@
                     "api_key": "OpenStreetMap API Anahtarı olarak kullanılacak e-posta (isteğe bağlı)",
                     "language": "Dil (isteğe bağlı)",
                     "use_gps_accuracy": "GPS Doğruluğunu Kullan",
-                    "extended_attr": "Genişletilmiş Öznitelikleri Etkinleştir",
+                    "extended_attr": "Genişletilmiş Veriyi Etkinleştir",
                     "show_time": "Durumun sonunda son güncelleme saatini göster '(since xx:yy)'",
                     "date_format": "24 saatten uzun süre değişmediğinde durumun sonunda gösterilecek tarih biçimi"
                 },
