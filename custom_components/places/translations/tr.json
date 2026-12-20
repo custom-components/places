@@ -1,0 +1,123 @@
+{
+    "title": "Places: OpenStreetMap Sensörü",
+    "config": {
+        "error": {
+            "unknown": "Beklenmeyen hata",
+            "bracket_mismatch": "Gelişmiş görüntüleme seçeneklerinde köşeli ayraç veya parantez sayısı uyuşmuyor",
+            "invalid_characters": "Gelişmiş görüntüleme seçeneklerinde geçersiz karakterler var",
+            "invalid_syntax": "Gelişmiş görüntüleme seçeneklerinde geçersiz söz dizimi",
+            "invalid_option": "Gelişmiş görüntüleme seçeneklerinde geçersiz seçenek"
+        },
+        "step": {
+            "user": {
+                "title": "Places: OpenStreetMap Sensörü",
+                "data": {
+                    "name": "Sensör Adı",
+                    "devicetracker_id": "İzlenen Varlık Kimliği",
+                    "home_zone": "Ev Bölgesi",
+                    "options": "Görüntüleme Seçenekleri",
+                    "map_provider": "Harita Sağlayıcısı",
+                    "map_zoom": "Harita Yakınlaştırması",
+                    "api_key": "OpenStreetMap API Anahtarı olarak kullanılacak e-posta (isteğe bağlı)",
+                    "language": "Dil (isteğe bağlı)",
+                    "use_gps_accuracy": "GPS Doğruluğunu Kullan",
+                    "extended_attr": "Genişletilmiş Öznitelikleri Etkinleştir",
+                    "show_time": "Durumun sonunda son güncelleme saatini göster '(since xx:yy)'",
+                    "date_format": "24 saatten uzun süre değişmediğinde durumun sonunda gösterilecek tarih biçimi"
+                },
+                "description": "Yeni bir sensör oluşturun\nAyrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
+                "data_description": {
+                    "options": "Ayrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
+                    "extended_attr": "Genişletilmiş veri tanılama sensörü oluşturur ve ham OSM ayrıntıları ile Wikidata verilerini çeker. Devre dışı bırakıldığında sensör kaldırılır ve ek sorgular atlanır.",
+                    "use_gps_accuracy": "Bir kaynak izleyici pozitif GPS doğruluğu bildirene kadar 0 değeri doğruluğun bildirilmediği anlamına gelir. Bundan sonra 0 okumaları, art arda beş okumanın her biri 10 m'den fazla hareket edene kadar güncellemeyi atlar. Pozitif doğrulukla, GPS doğruluğu ve 10 m'den büyük olanın altındaki hareket sabit sayılır. İzlenen varlık bölge değiştirirse eşik 10 m'dir."
+                  }
+            }
+        }
+    },
+    "entity": {
+        "button": {
+            "force_update": {
+                "name": "Güncellemeyi Zorla"
+            }
+        },
+        "select": {
+            "map_provider": {
+                "name": "Harita Sağlayıcısı"
+            }
+        },
+        "switch": {
+            "show_last_updated": {
+                "name": "Son Güncellemeyi Göster"
+            }
+        },
+        "text": {
+            "display_options": {
+                "name": "Görüntüleme Seçenekleri"
+            }
+        },
+        "sensor": {
+            "place_name": {"name": "Yer Adı"},
+            "zone_name": {"name": "Bölge Adı"},
+            "city": {"name": "Şehir"},
+            "state": {"name": "Eyalet / İl"},
+            "direction_of_travel": {"name": "Hareket Yönü"},
+            "map_link": {"name": "Harita Bağlantısı"},
+            "distance_from_home": {"name": "Eve Uzaklık"},
+            "distance_traveled": {"name": "Katedilen Mesafe"},
+            "country": {"name": "Ülke"},
+            "country_code": {"name": "Ülke Kodu"},
+            "street_number": {"name": "Kapı Numarası"},
+            "street": {"name": "Cadde / Sokak"},
+            "route_number": {"name": "Yol Numarası"},
+            "neighborhood": {"name": "Mahalle"},
+            "postal_town": {"name": "İlçe / Semt"},
+            "postal_code": {"name": "Posta Kodu"},
+            "county": {"name": "İlçe"},
+            "state_abbr": {"name": "İl Kısaltması"},
+            "place_type": {"name": "Yer Türü"},
+            "place_category": {"name": "Yer Kategorisi"},
+            "zone": {"name": "Bölge"},
+            "latitude": {"name": "Enlem"},
+            "longitude": {"name": "Boylam"},
+            "gps_accuracy": {"name": "GPS Doğruluğu"},
+            "last_changed": {"name": "Son Değişiklik"},
+            "last_updated": {"name": "Son Güncelleme"},
+            "osm_id": {"name": "OSM Kimliği"},
+            "osm_type": {"name": "OSM Türü"},
+            "extended_data": {"name": "Genişletilmiş Veri"}
+        }
+    },
+    "options": {
+        "error": {
+            "unknown": "Beklenmeyen hata",
+            "bracket_mismatch": "Gelişmiş görüntüleme seçeneklerinde köşeli ayraç veya parantez sayısı uyuşmuyor",
+            "invalid_characters": "Gelişmiş görüntüleme seçeneklerinde geçersiz karakterler var",
+            "invalid_syntax": "Gelişmiş görüntüleme seçeneklerinde geçersiz söz dizimi",
+            "invalid_option": "Gelişmiş görüntüleme seçeneklerinde geçersiz seçenek"
+        },
+        "step": {
+            "init": {
+                "title": "Places: OpenStreetMap Sensörü",
+                "data": {
+                    "devicetracker_id": "İzlenen Varlık Kimliği",
+                    "home_zone": "Ev Bölgesi",
+                    "options": "Görüntüleme Seçenekleri",
+                    "map_provider": "Harita Sağlayıcısı",
+                    "map_zoom": "Harita Yakınlaştırması",
+                    "api_key": "OpenStreetMap API Anahtarı olarak kullanılacak e-posta (isteğe bağlı)",
+                    "language": "Dil (isteğe bağlı)",
+                    "use_gps_accuracy": "GPS Doğruluğunu Kullan",
+                    "extended_attr": "Genişletilmiş Öznitelikleri Etkinleştir",
+                    "show_time": "Durumun sonunda son güncelleme saatini göster '(since xx:yy)'",
+                    "date_format": "24 saatten uzun süre değişmediğinde durumun sonunda gösterilecek tarih biçimi"
+                },
+                "description": "**Sensör güncelleniyor:&nbsp;{sensor_name}**\nAyrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
+                "data_description": {
+                    "options": "Ayrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
+                    "extended_attr": "Genişletilmiş veri tanılama sensörü oluşturur ve ham OSM ayrıntıları ile Wikidata verilerini çeker. Devre dışı bırakıldığında sensör kaldırılır ve ek sorgular atlanır.",
+                    "use_gps_accuracy": "Bir kaynak izleyici pozitif GPS doğruluğu bildirene kadar 0 değeri doğruluğun bildirilmediği anlamına gelir. Bundan sonra 0 okumaları, art arda beş okumanın her biri 10 m'den fazla hareket edene kadar güncellemeyi atlar. Pozitif doğrulukla, GPS doğruluğu ve 10 m'den büyük olanın altındaki hareket sabit sayılır. İzlenen varlık bölge değiştirirse eşik 10 m'dir."
+                  }
+            }
+        }
+    }
+}
