@@ -7,6 +7,7 @@ import = [
     "@cspell/dict-it-it/cspell-ext.json",
     "@cspell/dict-ru_ru/cspell-ext.json",
     "@cspell/dict-sk-sk/cspell-ext.json",
+    "@cspell/dict-tr-tr/cspell-ext.json",
     "@cspell/dict-uk-ua/cspell-ext.json",
 ]
 
@@ -69,6 +70,11 @@ language = "ru,en"
 [[overrides]]
 filename = "**/custom_components/places/translations/sk.json"
 language = "sk,en"
+
+[[overrides]]
+filename = "**/custom_components/places/translations/tr.json"
+language = "tr,en"
+words = ["GitHub'daki", "sensör", "sensörü"]
 
 [[overrides]]
 filename = "**/custom_components/places/translations/uk.json"
