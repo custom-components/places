@@ -1,0 +1,181 @@
+{
+    "title": "Places: sensor OpenStreetMap",
+    "config": {
+        "error": {
+            "unknown": "Erro inesperado",
+            "bracket_mismatch": "O número de parênteses retos ou curvos não corresponde nas opções de apresentação avançadas",
+            "invalid_characters": "Caracteres inválidos nas opções de apresentação avançadas",
+            "invalid_syntax": "Sintaxe inválida nas opções de apresentação avançadas",
+            "invalid_option": "Opção inválida nas opções de apresentação avançadas"
+        },
+        "step": {
+            "user": {
+                "title": "Places: sensor OpenStreetMap",
+                "data": {
+                    "name": "Nome do sensor",
+                    "devicetracker_id": "ID da entidade seguida",
+                    "home_zone": "Zona de casa",
+                    "options": "Opções de apresentação",
+                    "map_provider": "Fornecedor do mapa",
+                    "map_zoom": "Zoom do mapa",
+                    "api_key": "Email a usar como chave da API do OpenStreetMap (opcional)",
+                    "language": "Idioma (opcional)",
+                    "use_gps_accuracy": "Usar a precisão do GPS",
+                    "extended_attr": "Ativar os atributos alargados",
+                    "show_time": "Mostrar a hora da última atualização no fim do estado '(desde xx:yy)'",
+                    "date_format": "Formato da data a mostrar no fim do estado quando não muda há >24h"
+                },
+                "description": "Criar um novo sensor\nConsulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
+                "data_description": {
+                    "options": "Consulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
+                    "extended_attr": "Cria um sensor de diagnóstico Dados alargados e obtém os detalhes brutos do OSM e os dados do Wikidata. Quando está desativado, o sensor é removido e as pesquisas adicionais não são feitas.",
+                    "use_gps_accuracy": "Até um rastreador de origem indicar uma precisão de GPS positiva, 0 significa que a precisão não foi indicada. A partir daí, as leituras com 0 não fazem a atualização até haver cinco seguidas que se desloquem, cada uma, mais de 10 m. Com precisão positiva, um movimento inferior ao maior valor entre a precisão do GPS e 10 m conta como parado. Se a entidade seguida mudar de zona, o limite é de 10 m."
+                }
+            }
+        }
+    },
+    "entity": {
+        "button": {
+            "force_update": {
+                "name": "Forçar a atualização"
+            }
+        },
+        "select": {
+            "map_provider": {
+                "name": "Fornecedor do mapa"
+            }
+        },
+        "switch": {
+            "show_last_updated": {
+                "name": "Mostrar a última atualização"
+            }
+        },
+        "text": {
+            "display_options": {
+                "name": "Opções de apresentação"
+            }
+        },
+        "sensor": {
+            "place_name": {
+                "name": "Nome do local"
+            },
+            "zone_name": {
+                "name": "Nome da zona"
+            },
+            "city": {
+                "name": "Cidade"
+            },
+            "state": {
+                "name": "Estado"
+            },
+            "direction_of_travel": {
+                "name": "Sentido da deslocação"
+            },
+            "map_link": {
+                "name": "Ligação do mapa"
+            },
+            "distance_from_home": {
+                "name": "Distância de casa"
+            },
+            "distance_traveled": {
+                "name": "Distância percorrida"
+            },
+            "country": {
+                "name": "País"
+            },
+            "country_code": {
+                "name": "Código do país"
+            },
+            "street_number": {
+                "name": "Número da porta"
+            },
+            "street": {
+                "name": "Rua"
+            },
+            "route_number": {
+                "name": "Número da estrada"
+            },
+            "neighborhood": {
+                "name": "Bairro"
+            },
+            "postal_town": {
+                "name": "Localidade postal"
+            },
+            "postal_code": {
+                "name": "Código postal"
+            },
+            "county": {
+                "name": "Concelho"
+            },
+            "state_abbr": {
+                "name": "Sigla do estado"
+            },
+            "place_type": {
+                "name": "Tipo de local"
+            },
+            "place_category": {
+                "name": "Categoria do local"
+            },
+            "zone": {
+                "name": "Zona"
+            },
+            "latitude": {
+                "name": "Latitude"
+            },
+            "longitude": {
+                "name": "Longitude"
+            },
+            "gps_accuracy": {
+                "name": "Precisão do GPS"
+            },
+            "last_changed": {
+                "name": "Última alteração"
+            },
+            "last_updated": {
+                "name": "Última atualização"
+            },
+            "osm_id": {
+                "name": "ID do OSM"
+            },
+            "osm_type": {
+                "name": "Tipo do OSM"
+            },
+            "extended_data": {
+                "name": "Dados alargados"
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "unknown": "Erro inesperado",
+            "bracket_mismatch": "O número de parênteses retos ou curvos não corresponde nas opções de apresentação avançadas",
+            "invalid_characters": "Caracteres inválidos nas opções de apresentação avançadas",
+            "invalid_syntax": "Sintaxe inválida nas opções de apresentação avançadas",
+            "invalid_option": "Opção inválida nas opções de apresentação avançadas"
+        },
+        "step": {
+            "init": {
+                "title": "Places: sensor OpenStreetMap",
+                "data": {
+                    "devicetracker_id": "ID da entidade seguida",
+                    "home_zone": "Zona de casa",
+                    "options": "Opções de apresentação",
+                    "map_provider": "Fornecedor do mapa",
+                    "map_zoom": "Zoom do mapa",
+                    "api_key": "Email a usar como chave da API do OpenStreetMap (opcional)",
+                    "language": "Idioma (opcional)",
+                    "use_gps_accuracy": "Usar a precisão do GPS",
+                    "extended_attr": "Ativar os atributos alargados",
+                    "show_time": "Mostrar a hora da última atualização no fim do estado '(desde xx:yy)'",
+                    "date_format": "Formato da data a mostrar no fim do estado quando não muda há >24h"
+                },
+                "description": "**A atualizar o sensor:&nbsp;{sensor_name}**\nConsulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
+                "data_description": {
+                    "options": "Consulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
+                    "extended_attr": "Cria um sensor de diagnóstico Dados alargados e obtém os detalhes brutos do OSM e os dados do Wikidata. Quando está desativado, o sensor é removido e as pesquisas adicionais não são feitas.",
+                    "use_gps_accuracy": "Até um rastreador de origem indicar uma precisão de GPS positiva, 0 significa que a precisão não foi indicada. A partir daí, as leituras com 0 não fazem a atualização até haver cinco seguidas que se desloquem, cada uma, mais de 10 m. Com precisão positiva, um movimento inferior ao maior valor entre a precisão do GPS e 10 m conta como parado. Se a entidade seguida mudar de zona, o limite é de 10 m."
+                }
+            }
+        }
+    }
+}
