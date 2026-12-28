@@ -146,6 +146,7 @@ ATTR_LONGITUDE = "longitude"
 ATTR_LONGITUDE_OLD = "previous_longitude"
 ATTR_MAP_LINK = "map_link"
 ATTR_NATIVE_VALUE = "native_value"
+ATTR_NATIVE_VALUE_WITHOUT_SINCE = "native_value_without_since"
 ATTR_DISPLAY_OPTIONS = "display_options"
 ATTR_OSM_DETAILS_DICT = "osm_details_dict"
 ATTR_OSM_DICT = "osm_dict"
@@ -162,7 +163,6 @@ ATTR_POSTAL_TOWN = "postal_town"
 ATTR_PREVIOUS_STATE = "previous_state"
 ATTR_REGION = "state"
 ATTR_SHOW_DATE = "show_date"
-ATTR_SINCE_SUFFIX = "since_suffix"
 ATTR_STATE_ABBR = "state_abbr"
 ATTR_STREET = "street"
 ATTR_ROUTE_NUMBER = "route_number"
@@ -280,6 +280,7 @@ PERSISTED_ATTRIBUTE_LIST: list[str] = [
     ATTR_LONGITUDE,
     ATTR_MAP_LINK,
     ATTR_NATIVE_VALUE,
+    ATTR_NATIVE_VALUE_WITHOUT_SINCE,
     ATTR_OSM_DETAILS_DICT,
     ATTR_OSM_DICT,
     ATTR_OSM_ID,
@@ -299,7 +300,6 @@ PERSISTED_ATTRIBUTE_LIST: list[str] = [
     ATTR_WIKIDATA_DICT,
     ATTR_WIKIDATA_ID,
     ATTR_SHOW_DATE,
-    ATTR_SINCE_SUFFIX,
     ATTR_ATTRIBUTION,
 ]
 EVENT_ATTRIBUTE_MAP: dict[str, str] = {

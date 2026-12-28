@@ -52,6 +52,7 @@ from .const import (
     ATTR_LONGITUDE_OLD,
     ATTR_MAP_LINK,
     ATTR_NATIVE_VALUE,
+    ATTR_NATIVE_VALUE_WITHOUT_SINCE,
     ATTR_OSM_DETAILS_DICT,
     ATTR_OSM_DICT,
     ATTR_OSM_ID,
@@ -59,7 +60,6 @@ from .const import (
     ATTR_PLACE_NAME,
     ATTR_PREVIOUS_STATE,
     ATTR_SHOW_DATE,
-    ATTR_SINCE_SUFFIX,
     ATTR_WIKIDATA_DICT,
     ATTR_WIKIDATA_ID,
     CONF_DATE_FORMAT,
@@ -296,7 +296,7 @@ class PlacesUpdater:
         if not self.state.is_attr_blank(CONF_NAME):
             event_data.update({"entity": self.state.get_attr(CONF_NAME)})
         if not self.state.is_attr_blank(ATTR_PREVIOUS_STATE):
-            event_data.update({"from_state": self.state.get_attr(ATTR_PREVIOUS_STATE)})
+            event_data["from_state"] = self.state.get_attr_safe_str(ATTR_PREVIOUS_STATE)[:255]
         if not self.state.is_attr_blank(ATTR_NATIVE_VALUE):
             event_data.update({"to_state": self.state.get_attr(ATTR_NATIVE_VALUE)})
 
@@ -713,22 +713,24 @@ class PlacesUpdater:
         )
 
     def _state_without_since(self) -> str:
-        """Return the main sensor state without its since suffix.
+        """Return the complete main sensor text without its since suffix.
+
+        States saved by earlier versions only have the text with an English suffix.
 
         Returns:
-            str: State text without the suffix Places appended, in any language.
+            str: Text before Places shortened it and appended a suffix.
         """
-        return clear_since_from_state(
-            self.state.get_attr_safe_str(ATTR_NATIVE_VALUE),
-            self.state.get_attr_safe_str(ATTR_SINCE_SUFFIX),
-        )
+        return self.state.get_attr_safe_str(
+            ATTR_NATIVE_VALUE_WITHOUT_SINCE
+        ) or clear_since_from_state(self.state.get_attr_safe_str(ATTR_NATIVE_VALUE))
 
     async def _set_state_with_since(
         self, state: str, translation_key: str, **placeholders: str
     ) -> None:
         """Set the main sensor state with a since suffix in the server language.
 
-        The suffix is recorded so it can still be removed after a language change.
+        The complete text is kept, so a later language change or a shortened state does
+        not affect how the suffix is replaced or how Places are compared.
 
         Args:
             state (str): State text without a suffix, shortened if needed to fit.
@@ -743,7 +745,7 @@ class PlacesUpdater:
         text = translations[f"component.{DOMAIN}.common.{translation_key}"]
         suffix = f" {text.format(**placeholders)}"
         self.state.set_native_value(f"{state[: 255 - len(suffix)]}{suffix}")
-        self.state.set_attr(ATTR_SINCE_SUFFIX, suffix)
+        self.state.set_attr(ATTR_NATIVE_VALUE_WITHOUT_SINCE, state)
 
     async def async_apply_show_time(self) -> None:
         """Apply the configured last-updated suffix to existing sensor state."""
@@ -782,7 +784,7 @@ class PlacesUpdater:
             )
         else:
             self.state.set_native_value(state[:255] or None)
-            self.state.clear_attr(ATTR_SINCE_SUFFIX)
+            self.state.clear_attr(ATTR_NATIVE_VALUE_WITHOUT_SINCE)
         self.state.set_attr(ATTR_SHOW_DATE, False)
         _LOGGER.debug(
             "(%s) Show-time applied, New State: %s",

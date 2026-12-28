@@ -24,6 +24,7 @@ from .const import (
     ATTR_FORMATTED_PLACE,
     ATTR_IN_ZONES,
     ATTR_NATIVE_VALUE,
+    ATTR_NATIVE_VALUE_WITHOUT_SINCE,
     ATTR_PLACE_CATEGORY,
     ATTR_PLACE_TYPE,
     CONF_DEVICETRACKER_ID,
@@ -353,6 +354,7 @@ class PlacesState:
     async def process_display_options(self) -> None:
         """Render configured display options into the native value."""
         self.clear_attr(ATTR_NATIVE_VALUE)
+        self.clear_attr(ATTR_NATIVE_VALUE_WITHOUT_SINCE)
         source = self.get_attr_safe_str(ATTR_DISPLAY_OPTIONS)
         parsed = parse_display_options(source)
         display_options = (

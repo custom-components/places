@@ -65,7 +65,6 @@ from custom_components.places.const import (
     ATTR_NATIVE_VALUE,
     ATTR_POSTAL_CODE,
     ATTR_SHOW_DATE,
-    ATTR_SINCE_SUFFIX,
     CONF_API_KEY,
     CONF_DATE_FORMAT,
     CONF_DEVICETRACKER_ID,
@@ -424,7 +423,6 @@ async def test_entry_maintains_zone_and_time_while_retaining_place(
             ATTR_NATIVE_VALUE: "London (since 24/11)",
             ATTR_LAST_UPDATED: "2026-11-25 12:01:00+00:00",
             ATTR_SHOW_DATE: True,
-            ATTR_SINCE_SUFFIX: " (since 24/11)",
         }
     )
     await assert_retained(expected, "Office")
@@ -5050,10 +5048,59 @@ async def test_since_suffix_follows_server_language(
     assert main_state() == "London (desde 24/11)"
     assert not events
 
+    # Rebuilt Place text replaces the text kept from before the suffix was added.
+    coordinator: PlacesUpdateCoordinator = entry.runtime_data
+    await coordinator.async_update_setting(CONF_DISPLAY_OPTIONS, "zone_name")
+    assert main_state() == "not_home (desde 24/11)"
+    await coordinator.async_update_setting(CONF_DISPLAY_OPTIONS, "city")
+
     # Places has no German text, so Home Assistant supplies the English suffix.
     await hass.config.async_update(language="de")
-    coordinator: PlacesUpdateCoordinator = entry.runtime_data
     await coordinator.async_update_setting(CONF_SHOW_TIME, value=False)
     assert main_state() == "London"
     await coordinator.async_update_setting(CONF_SHOW_TIME, value=True)
     assert main_state() == "London (since 24/11)"
+
+
+@pytest.mark.usefixtures("enable_custom_integrations")
+@pytest.mark.parametrize(
+    "city", ["L" * 245, "Bar (dalle 12:00)"], ids=("shortened-to-fit", "ends-like-a-suffix")
+)
+async def test_since_suffix_keeps_unchanged_place_text(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    gps_clock: dict[str, datetime],
+    city: str,
+) -> None:
+    """Re-rendering an unchanged Place neither cuts its text nor reports a new Place.
+
+    Args:
+        hass (HomeAssistant): Home Assistant runtime with real Places entities.
+        aioclient_mock (AiohttpClientMocker): Mocked OpenStreetMap reverse lookups.
+        gps_clock (dict[str, datetime]): Mutable Update clock.
+        city (str): Place text that is too long for the suffix or resembles one.
+    """
+    tracker_id = "device_tracker.probe"
+    aioclient_mock.get(_REVERSE_URL, json={**_LONDON_RESPONSE, "address": {"city": city}})
+    entry = _gps_entry(hass, tracker_id)
+    hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_SHOW_TIME: True})
+    hass.states.async_set(tracker_id, "not_home", {"latitude": 51.5, "longitude": -0.1})
+    await hass.config.async_update(language="it")
+    events = async_capture_events(hass, EVENT_TYPE)
+    expected = f"{city[:241]} (dalle 12:00)"
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.probe").state == expected
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.probe").state == expected
+    assert len(events) == 1
+
+    lookups = aioclient_mock.call_count
+    await _report_tracker(
+        hass, gps_clock, tracker_id, "not_home", {"latitude": 51.51, "longitude": -0.1}
+    )
+    assert aioclient_mock.call_count == lookups + 1
+    assert hass.states.get("sensor.probe").state == expected
+    assert len(events) == 1
