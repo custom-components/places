@@ -1,16 +1,21 @@
 """Tests for the Places integration config and options flows."""
 
 from collections.abc import Callable, Sequence
+import re
 from unittest.mock import AsyncMock, MagicMock
 
+from homeassistant import data_entry_flow
+from homeassistant.config_entries import SOURCE_USER, ConfigEntry
 from homeassistant.const import (
+    ATTR_ENTITY_ID,
     ATTR_FRIENDLY_NAME,
     CONF_LATITUDE,
     CONF_LONGITUDE,
     MAX_LENGTH_STATE_STATE,
 )
-from homeassistant.core import State
+from homeassistant.core import HomeAssistant, State
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import entity_registry as er
 import pytest
 
 from custom_components.places.config_flow import (
@@ -23,10 +28,15 @@ from custom_components.places.config_flow import (
 )
 from custom_components.places.config_schema import user_schema
 from custom_components.places.const import (
+    CONF_DATE_FORMAT,
+    CONF_DEVICETRACKER_ID,
     CONF_DISPLAY_OPTIONS,
     CONF_EXTENDED_ATTR,
+    CONF_HOME_ZONE,
+    CONF_NAME,
     CONF_SHOW_TIME,
     CONF_USE_GPS,
+    DEFAULT_DATE_FORMAT,
     DEFAULT_DISPLAY_OPTIONS,
     DEFAULT_EXTENDED_ATTR,
     DEFAULT_HOME_ZONE,
@@ -34,11 +44,15 @@ from custom_components.places.const import (
     DEFAULT_MAP_ZOOM,
     DEFAULT_SHOW_TIME,
     DEFAULT_USE_GPS,
+    DOMAIN,
 )
-from tests.common import MockConfigEntry
+from tests.common import AiohttpClientMocker, MockConfigEntry
 
 type ConfigData = dict[str, object]
 type LabelCheck = Callable[[dict[str, str]], bool]
+
+# Home Assistant 2026.11 and later drop hidden fields from the submitted data.
+HIDES_FIELDS = hasattr(data_entry_flow, "Optional")
 
 
 @pytest.fixture
@@ -771,3 +785,129 @@ async def test_options_flow_invalid_display_options_shows_form(
     assert result["type"] == FlowResultType.FORM
     assert result["errors"] == {"base": "invalid_syntax"}
     assert result["step_id"] == "init"
+
+
+@pytest.fixture
+def date_format_hass(
+    hass: HomeAssistant,
+    enable_custom_integrations: None,
+    aioclient_mock: AiohttpClientMocker,
+    monkeypatch: pytest.MonkeyPatch,
+) -> HomeAssistant:
+    """Prepare a British Home Assistant with a tracker and offline reverse lookups.
+
+    Args:
+        hass (HomeAssistant): Home Assistant runtime with real config flows.
+        enable_custom_integrations (None): Allow Home Assistant to load Places.
+        aioclient_mock (AiohttpClientMocker): Mocked OpenStreetMap reverse lookups.
+        monkeypatch (pytest.MonkeyPatch): Replacement for the OSM throttle interval.
+
+    Returns:
+        HomeAssistant: The prepared runtime, where new entries prefer ``dd/mm``.
+    """
+    monkeypatch.setattr("custom_components.places.osm_client.OSM_THROTTLE_INTERVAL_SECONDS", 0)
+    hass.config.country = "GB"
+    aioclient_mock.get(re.compile("https://nominatim"), json={})
+    hass.states.async_set("device_tracker.probe", "home", {"latitude": 51.5, "longitude": -0.1})
+    hass.states.async_set("zone.home", "zoning", {"latitude": 51.5, "longitude": -0.1})
+    return hass
+
+
+async def _date_format_after_switch_on(hass: HomeAssistant, entry: ConfigEntry) -> str:
+    """Turn on the Show last updated switch entity, which skips the forms.
+
+    Args:
+        hass (HomeAssistant): Home Assistant runtime.
+        entry (ConfigEntry): Loaded Places entry.
+
+    Returns:
+        str: Date format that Places then uses for the main sensor state.
+    """
+    registry = er.async_get(hass)
+    switch_id = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_{CONF_SHOW_TIME}")
+    assert switch_id is not None
+    registry.async_update_entity(switch_id, disabled_by=None)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.services.async_call("switch", "turn_on", {ATTR_ENTITY_ID: switch_id}, blocking=True)
+    assert entry.data[CONF_SHOW_TIME] is True
+    return entry.runtime_data.get_attr(CONF_DATE_FORMAT)
+
+
+@pytest.mark.parametrize(
+    ("submitted", "expected"),
+    [
+        ({CONF_SHOW_TIME: False}, "dd/mm"),
+        ({CONF_SHOW_TIME: False, CONF_DATE_FORMAT: "mm/dd"}, "dd/mm" if HIDES_FIELDS else "mm/dd"),
+        ({CONF_SHOW_TIME: True, CONF_DATE_FORMAT: "mm/dd"}, "mm/dd"),
+    ],
+)
+async def test_setup_saves_date_format(
+    date_format_hass: HomeAssistant, submitted: ConfigData, expected: str
+) -> None:
+    """New entries save a visible choice, or the regional format while it is hidden.
+
+    Args:
+        date_format_hass (HomeAssistant): Runtime whose regional format is ``dd/mm``.
+        submitted (ConfigData): Date format fields submitted in the setup form.
+        expected (str): Date format saved in the entry.
+    """
+    hass = date_format_hass
+    form = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+
+    result = await hass.config_entries.flow.async_configure(
+        form["flow_id"],
+        {CONF_NAME: "Probe", CONF_DEVICETRACKER_ID: "device_tracker.probe", **submitted},
+    )
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    entry = result["result"]
+    assert entry.data[CONF_DATE_FORMAT] == expected
+    assert await _date_format_after_switch_on(hass, entry) == expected
+
+
+@pytest.mark.parametrize(
+    ("saved", "submitted", "expected"),
+    [
+        (
+            "dd/mm",
+            {CONF_SHOW_TIME: False, CONF_DATE_FORMAT: "mm/dd"},
+            "dd/mm" if HIDES_FIELDS else "mm/dd",
+        ),
+        ("dd/mm", {CONF_SHOW_TIME: True, CONF_DATE_FORMAT: "mm/dd"}, "mm/dd"),
+        # Entries that never saved a format do not adopt the regional one.
+        (None, {CONF_SHOW_TIME: False}, DEFAULT_DATE_FORMAT),
+    ],
+)
+async def test_options_edit_keeps_hidden_date_format(
+    date_format_hass: HomeAssistant, saved: str | None, submitted: ConfigData, expected: str
+) -> None:
+    """An options edit changes the date format only while its field is visible.
+
+    Args:
+        date_format_hass (HomeAssistant): Runtime whose regional format is ``dd/mm``.
+        saved (str | None): Date format in the entry before the edit, if any.
+        submitted (ConfigData): Date format fields submitted in the options form.
+        expected (str): Date format in use once the switch is on.
+    """
+    hass = date_format_hass
+    data = {CONF_NAME: "Probe", CONF_DEVICETRACKER_ID: "device_tracker.probe"}
+    if saved is not None:
+        data[CONF_DATE_FORMAT] = saved
+    entry = MockConfigEntry(domain=DOMAIN, title="Probe", version=2, data=data)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    form = await hass.config_entries.options.async_init(entry.entry_id)
+
+    result = await hass.config_entries.options.async_configure(
+        form["flow_id"],
+        {
+            CONF_DEVICETRACKER_ID: "device_tracker.probe",
+            CONF_HOME_ZONE: "zone.home",
+            **submitted,
+        },
+    )
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert await _date_format_after_switch_on(hass, entry) == expected
