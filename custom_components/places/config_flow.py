@@ -24,6 +24,7 @@ from .config_schema import (
     MAP_ZOOM_MAX,
     MAP_ZOOM_MIN,
     STATE_OPTIONS,
+    date_format_marker,
     regional_date_format,
     user_schema,
 )
@@ -218,7 +219,11 @@ class PlacesConfigFlow(ConfigFlow, domain=DOMAIN):
                 A Home Assistant config-flow result for a form or created entry.
         """
         errors: dict[str, Any] = {}
+        date_format = regional_date_format(self.hass.config.country, self.hass.config.language)
         if user_input is not None:
+            # Home Assistant omits the date format while its field is hidden. Save the
+            # regional one, because the Show last updated switch can turn it on later.
+            user_input.setdefault(CONF_DATE_FORMAT, date_format)
             errors = await validate_display_options(
                 display_options=user_input.get(CONF_DISPLAY_OPTIONS, ""),
                 errors=errors,
@@ -235,7 +240,7 @@ class PlacesConfigFlow(ConfigFlow, domain=DOMAIN):
         data_schema: vol.Schema = user_schema(
             devicetracker_id_list,
             zone_list,
-            regional_date_format(self.hass.config.country, self.hass.config.language),
+            date_format,
         )
         return self.async_show_form(
             step_id="user",
@@ -408,8 +413,7 @@ class PlacesOptionsFlowHandler(OptionsFlow):
                     CONF_SHOW_TIME,
                     default=(self.config_entry.data.get(CONF_SHOW_TIME, DEFAULT_SHOW_TIME)),
                 ): selector.BooleanSelector(selector.BooleanSelectorConfig()),
-                vol.Optional(
-                    CONF_DATE_FORMAT,
+                date_format_marker(
                     default=DEFAULT_DATE_FORMAT,
                     description={
                         "suggested_value": self.config_entry.data.get(

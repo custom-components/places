@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from typing import Any
+
+from homeassistant import data_entry_flow
 from homeassistant.helpers import selector
 import voluptuous as vol
 
@@ -87,6 +90,30 @@ def regional_date_format(country: str | None, language: str) -> str:
     return "mm/dd" if month_first else "dd/mm"
 
 
+def date_format_marker(**kwargs: Any) -> vol.Optional:
+    """Build the date format field key, shown only while ``show_time`` is on.
+
+    Home Assistant omits a hidden field from the submitted data, without its default.
+
+    Args:
+        kwargs (Any):
+            Marker arguments, such as ``default`` and ``description``.
+
+    Returns:
+        vol.Optional:
+            Schema key for the date format field.
+    """
+    # Home Assistant added conditional fields in 2026.11. Older versions always show
+    # the field. Once hacs.json requires 2026.11, delete this function and use
+    # data_entry_flow.Optional(CONF_DATE_FORMAT, visible=...) in both forms.
+    conditional_optional = getattr(data_entry_flow, "Optional", None)
+    if conditional_optional is None:
+        return vol.Optional(CONF_DATE_FORMAT, **kwargs)
+    return conditional_optional(
+        CONF_DATE_FORMAT, visible={"field": CONF_SHOW_TIME, "value": True}, **kwargs
+    )
+
+
 def user_schema(
     devicetracker_options: list[selector.SelectOptionDict],
     zone_options: list[selector.SelectOptionDict],
@@ -139,7 +166,7 @@ def user_schema(
             vol.Optional(CONF_SHOW_TIME, default=DEFAULT_SHOW_TIME): selector.BooleanSelector(
                 selector.BooleanSelectorConfig()
             ),
-            vol.Optional(CONF_DATE_FORMAT, default=date_format): select_schema(
+            date_format_marker(default=date_format): select_schema(
                 DATE_FORMAT_OPTIONS, custom_value=False
             ),
         }
