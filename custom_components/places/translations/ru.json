@@ -1,5 +1,9 @@
 {
     "title": "Места: Сенсор OpenStreetMap",
+    "common": {
+        "since_time": "(начиная с {time})",
+        "since_date": "(начиная с {date})"
+    },
     "config": {
         "error": {
             "unknown": "Непредвиденная ошибка",

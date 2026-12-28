@@ -1,5 +1,9 @@
 {
     "title": "Místa: OpenStreetMap senzor",
+    "common": {
+        "since_time": "(od {time})",
+        "since_date": "(od {date})"
+    },
     "config": {
         "error": {
             "unknown": "Neočekávaná chyba",

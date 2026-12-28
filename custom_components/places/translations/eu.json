@@ -1,5 +1,9 @@
 {
   "title": "Places: OpenStreetMap sentsorea",
+  "common": {
+    "since_time": "(noiztik: {time})",
+    "since_date": "(noiztik: {date})"
+  },
   "config": {
     "error": {
       "unknown": "Ustekabeko errorea",
@@ -22,7 +26,7 @@
           "language": "Hizkuntza (aukerakoa)",
           "use_gps_accuracy": "Erabili GPSaren zehaztasuna",
           "extended_attr": "Gaitu atributu hedatuak",
-          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(since xx:yy)'",
+          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(noiztik: xx:yy)'",
           "date_format": "Egoeraren amaieran erakutsiko den data-formatua, >24h aldatu ez denean"
         },
         "description": "Sortu sentsore berri bat\nIkus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
@@ -166,7 +170,7 @@
           "language": "Hizkuntza (aukerakoa)",
           "use_gps_accuracy": "Erabili GPSaren zehaztasuna",
           "extended_attr": "Gaitu atributu hedatuak",
-          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(since xx:yy)'",
+          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(noiztik: xx:yy)'",
           "date_format": "Egoeraren amaieran erakutsiko den data-formatua, >24h aldatu ez denean"
         },
         "description": "**Sentsorea eguneratzen:&nbsp;{sensor_name}**\nIkus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",

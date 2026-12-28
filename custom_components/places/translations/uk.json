@@ -1,5 +1,9 @@
 {
     "title": "Місця: датчик OpenStreetMap",
+    "common": {
+        "since_time": "(з {time})",
+        "since_date": "(з {date})"
+    },
     "config": {
         "error": {
             "unknown": "Неочікувана помилка",

@@ -1,5 +1,9 @@
 {
     "title": "Places: Sensore OpenStreetMap",
+    "common": {
+        "since_time": "(dalle {time})",
+        "since_date": "(dal {date})"
+    },
     "config": {
         "error": {
             "unknown": "Errore imprevisto",

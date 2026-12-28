@@ -132,6 +132,7 @@ ATTR_POSTAL_TOWN = "postal_town"
 ATTR_PREVIOUS_STATE = "previous_state"
 ATTR_REGION = "state"
 ATTR_SHOW_DATE = "show_date"
+ATTR_SINCE_SUFFIX = "since_suffix"
 ATTR_STATE_ABBR = "state_abbr"
 ATTR_STREET = "street"
 ATTR_ROUTE_NUMBER = "route_number"
@@ -268,6 +269,7 @@ PERSISTED_ATTRIBUTE_LIST: list[str] = [
     ATTR_WIKIDATA_DICT,
     ATTR_WIKIDATA_ID,
     ATTR_SHOW_DATE,
+    ATTR_SINCE_SUFFIX,
     ATTR_ATTRIBUTION,
 ]
 EVENT_ATTRIBUTE_MAP: dict[str, str] = {

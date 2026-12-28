@@ -1,5 +1,9 @@
 {
   "title": "Places: sensor de OpenStreetMap",
+  "common": {
+    "since_time": "(desde {time})",
+    "since_date": "(desde {date})"
+  },
   "config": {
     "error": {
       "unknown": "Error inesperado",
@@ -22,7 +26,7 @@
           "language": "Idioma (opcional)",
           "use_gps_accuracy": "Usar precisión del GPS",
           "extended_attr": "Habilitar atributos extendidos",
-          "show_time": "Mostrar la hora de la última actualización al final del estado '(since xx:yy)'",
+          "show_time": "Mostrar la hora de la última actualización al final del estado '(desde xx:yy)'",
           "date_format": "Formato de fecha que se muestra al final del estado si no ha cambiado en >24h"
         },
         "description": "Crea un sensor nuevo\nConsulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
@@ -166,7 +170,7 @@
           "language": "Idioma (opcional)",
           "use_gps_accuracy": "Usar precisión del GPS",
           "extended_attr": "Habilitar atributos extendidos",
-          "show_time": "Mostrar la hora de la última actualización al final del estado '(since xx:yy)'",
+          "show_time": "Mostrar la hora de la última actualización al final del estado '(desde xx:yy)'",
           "date_format": "Formato de fecha que se muestra al final del estado si no ha cambiado en >24h"
         },
         "description": "**Actualizando sensor:&nbsp;{sensor_name}**\nConsulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",

@@ -1,5 +1,9 @@
 {
     "title": "Miesta: OpenStreetMap snímač",
+    "common": {
+        "since_time": "(od {time})",
+        "since_date": "(od {date})"
+    },
     "config": {
         "error": {
             "unknown": "Neočakávaná chyba",

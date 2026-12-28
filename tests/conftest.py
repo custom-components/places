@@ -3,6 +3,8 @@
 import asyncio
 from collections.abc import Callable, Iterator, MutableMapping, Sequence
 from contextlib import AbstractContextManager, contextmanager, suppress
+import json
+from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, Mock
 
@@ -11,6 +13,7 @@ from homeassistant.data_entry_flow import FlowResultType
 import homeassistant.helpers.entity_registry as er
 import pytest
 
+from custom_components.places import update_sensor
 from custom_components.places.const import (
     ATTR_NATIVE_VALUE,
     ATTR_POSTAL_CODE,
@@ -427,13 +430,30 @@ class MockSensor:
 
 
 @pytest.fixture(name="mock_hass")
-def mock_hass() -> MagicMock:
+def mock_hass(monkeypatch: pytest.MonkeyPatch) -> MagicMock:
     """Provide a mock Home Assistant instance configured with common attributes.
+
+    The mocked runtime cannot load translations, so suffix lookups get the English text.
+
+    Args:
+        monkeypatch (pytest.MonkeyPatch): Replacement for the translation lookup.
 
     Returns:
         MagicMock:
             Home Assistant instance configured for integration tests.
     """
+    english = json.loads(
+        (Path(update_sensor.__file__).parent / "translations/en.json").read_text(encoding="utf-8")
+    )
+    monkeypatch.setattr(
+        update_sensor,
+        "async_get_translations",
+        AsyncMock(
+            return_value={
+                f"component.{DOMAIN}.common.{key}": text for key, text in english["common"].items()
+            }
+        ),
+    )
     hass_instance = MagicMock()
     # Config entries
     hass_instance.config_entries = MagicMock()

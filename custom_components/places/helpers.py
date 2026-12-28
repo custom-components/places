@@ -27,17 +27,23 @@ def is_float(value: Any) -> bool:
         return True
 
 
-def clear_since_from_state(orig_state: str) -> str:
-    """Remove the Places ``(since HH:MM)`` or ``(since MM/DD)`` suffix.
+def clear_since_from_state(orig_state: str, since_suffix: str = "") -> str:
+    """Remove the since suffix that Places appended to a state.
 
     Args:
         orig_state (str):
-            Sensor state that may include a trailing ``since`` suffix.
+            Sensor state that may include a trailing since suffix.
+        since_suffix (str):
+            Exact suffix recorded when the state was written, in any language.
+            Blank for states saved by versions that only wrote the English
+            ``(since HH:MM)`` or ``(since MM/DD)`` and did not record it.
 
     Returns:
         str:
             State string without the generated suffix.
     """
+    if since_suffix:
+        return orig_state.removesuffix(since_suffix)
     return re.sub(r" \(since \d\d[:/]\d\d\)", "", orig_state)
 
 

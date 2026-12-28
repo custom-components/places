@@ -1,5 +1,9 @@
 {
     "title": "Places: OpenStreetMap Sensörü",
+    "common": {
+        "since_time": "({time} itibarıyla)",
+        "since_date": "({date} itibarıyla)"
+    },
     "config": {
         "error": {
             "unknown": "Beklenmeyen hata",
@@ -22,7 +26,7 @@
                     "language": "Dil (isteğe bağlı)",
                     "use_gps_accuracy": "GPS Doğruluğunu Kullan",
                     "extended_attr": "Genişletilmiş Veriyi Etkinleştir",
-                    "show_time": "Durumun sonunda son güncelleme saatini göster '(since xx:yy)'",
+                    "show_time": "Durumun sonunda son güncelleme saatini göster '(xx:yy itibarıyla)'",
                     "date_format": "24 saatten uzun süre değişmediğinde durumun sonunda gösterilecek tarih biçimi"
                 },
                 "description": "Yeni bir sensör oluşturun\nAyrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
@@ -108,7 +112,7 @@
                     "language": "Dil (isteğe bağlı)",
                     "use_gps_accuracy": "GPS Doğruluğunu Kullan",
                     "extended_attr": "Genişletilmiş Veriyi Etkinleştir",
-                    "show_time": "Durumun sonunda son güncelleme saatini göster '(since xx:yy)'",
+                    "show_time": "Durumun sonunda son güncelleme saatini göster '(xx:yy itibarıyla)'",
                     "date_format": "24 saatten uzun süre değişmediğinde durumun sonunda gösterilecek tarih biçimi"
                 },
                 "description": "**Sensör güncelleniyor:&nbsp;{sensor_name}**\nAyrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",

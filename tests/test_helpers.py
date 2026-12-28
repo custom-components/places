@@ -9,23 +9,30 @@ from custom_components.places.helpers import clear_since_from_state, safe_trunca
 
 
 @pytest.mark.parametrize(
-    ("input_str", "expected"),
+    ("input_str", "since_suffix", "expected"),
     [
-        ("Home (since 12:34)", "Home"),
-        ("Work (since 01/23)", "Work"),
-        ("Elsewhere", "Elsewhere"),
+        ("Home (since 12:34)", "", "Home"),
+        ("Work (since 01/23)", "", "Work"),
+        ("Home (12:34 itibarıyla)", " (12:34 itibarıyla)", "Home"),
+        ("Bar (since 12:34) (od 12:34)", " (od 12:34)", "Bar (since 12:34)"),
+        ("Bar (od 12:34)", " (since 12:34)", "Bar (od 12:34)"),
+        ("Elsewhere", "", "Elsewhere"),
     ],
 )
-def test_clear_since_from_state_removes_pattern(input_str: str, expected: str) -> None:
-    """Test that clear_since_from_state removes '(since ...)' patterns from strings.
+def test_clear_since_from_state_removes_suffix(
+    input_str: str, since_suffix: str, expected: str
+) -> None:
+    """Remove the recorded suffix, or an English suffix when none was recorded.
 
     Args:
         input_str (str):
-            State string from which a ``(since ...)`` suffix is removed.
+            State string from which the suffix is removed.
+        since_suffix (str):
+            Suffix recorded with the state, or blank for older states.
         expected (str):
             Expected result for this parametrized case.
     """
-    assert clear_since_from_state(input_str) == expected
+    assert clear_since_from_state(input_str, since_suffix) == expected
 
 
 @pytest.mark.parametrize(

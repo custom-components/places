@@ -24,6 +24,7 @@ from homeassistant.const import (
     STATE_UNKNOWN,
 )
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.translation import async_get_translations
 
 from .basic_options import BasicOptionsParser
 from .const import (
@@ -58,6 +59,7 @@ from .const import (
     ATTR_PLACE_NAME,
     ATTR_PREVIOUS_STATE,
     ATTR_SHOW_DATE,
+    ATTR_SINCE_SUFFIX,
     ATTR_WIKIDATA_DICT,
     ATTR_WIKIDATA_ID,
     CONF_DATE_FORMAT,
@@ -263,10 +265,9 @@ class PlacesUpdater:
         if not self.state.is_attr_blank(ATTR_NATIVE_VALUE):
             current_time: str = f"{now.hour:02}:{now.minute:02}"
             if self.state.get_attr(CONF_SHOW_TIME):
-                time_suffix = f" (since {current_time})"
-                max_state_length = 255 - len(time_suffix)
-                state: str = clear_since_from_state(self.state.get_attr_safe_str(ATTR_NATIVE_VALUE))
-                self.state.set_native_value(value=f"{state[:max_state_length]}{time_suffix}")
+                await self._set_state_with_since(
+                    self._state_without_since(), "since_time", time=current_time
+                )
             else:
                 self.state.set_native_value(
                     value=self.state.get_attr_safe_str(ATTR_NATIVE_VALUE)[:255]
@@ -375,10 +376,7 @@ class PlacesUpdater:
     async def update_previous_state(self) -> None:
         """Store the previous rendered state before recalculating the sensor."""
         if not self.state.is_attr_blank(ATTR_NATIVE_VALUE) and self.state.get_attr(CONF_SHOW_TIME):
-            self.state.set_attr(
-                ATTR_PREVIOUS_STATE,
-                clear_since_from_state(orig_state=self.state.get_attr_safe_str(ATTR_NATIVE_VALUE)),
-            )
+            self.state.set_attr(ATTR_PREVIOUS_STATE, self._state_without_since())
         else:
             self.state.set_attr(ATTR_PREVIOUS_STATE, self.state.get_attr(ATTR_NATIVE_VALUE))
 
@@ -714,9 +712,42 @@ class PlacesUpdater:
             self.state.get_attr(ATTR_MAP_LINK),
         )
 
+    def _state_without_since(self) -> str:
+        """Return the main sensor state without its since suffix.
+
+        Returns:
+            str: State text without the suffix Places appended, in any language.
+        """
+        return clear_since_from_state(
+            self.state.get_attr_safe_str(ATTR_NATIVE_VALUE),
+            self.state.get_attr_safe_str(ATTR_SINCE_SUFFIX),
+        )
+
+    async def _set_state_with_since(
+        self, state: str, translation_key: str, **placeholders: str
+    ) -> None:
+        """Set the main sensor state with a since suffix in the server language.
+
+        The suffix is recorded so it can still be removed after a language change.
+
+        Args:
+            state (str): State text without a suffix, shortened if needed to fit.
+            translation_key (str): Key of the suffix text in the ``common`` translations.
+            placeholders (str): Time or date to insert into the suffix text.
+        """
+        # Unlike the cached lookup, this also loads a language selected at runtime.
+        # Home Assistant fills keys missing from that language with English.
+        translations = await async_get_translations(
+            self._hass, self._hass.config.language, "common", [DOMAIN]
+        )
+        text = translations[f"component.{DOMAIN}.common.{translation_key}"]
+        suffix = f" {text.format(**placeholders)}"
+        self.state.set_native_value(f"{state[: 255 - len(suffix)]}{suffix}")
+        self.state.set_attr(ATTR_SINCE_SUFFIX, suffix)
+
     async def async_apply_show_time(self) -> None:
         """Apply the configured last-updated suffix to existing sensor state."""
-        state = clear_since_from_state(self.state.get_attr_safe_str(ATTR_NATIVE_VALUE))
+        state = self._state_without_since()
         if self.state.get_attr(CONF_SHOW_TIME) and state:
             now = await self.get_current_time()
             changed_at = now
@@ -746,12 +777,13 @@ class PlacesUpdater:
                 self.state.set_native_value(state)
                 await self.change_show_time_to_date()
                 return
-            suffix = f" (since {changed_at.hour:02}:{changed_at.minute:02})"
-            state = f"{state[: 255 - len(suffix)]}{suffix}"
+            await self._set_state_with_since(
+                state, "since_time", time=f"{changed_at.hour:02}:{changed_at.minute:02}"
+            )
         else:
-            state = state[:255]
+            self.state.set_native_value(state[:255] or None)
+            self.state.clear_attr(ATTR_SINCE_SUFFIX)
         self.state.set_attr(ATTR_SHOW_DATE, False)
-        self.state.set_native_value(state or None)
         _LOGGER.debug(
             "(%s) Show-time applied, New State: %s",
             self.state.get_attr(CONF_NAME),
@@ -1230,7 +1262,7 @@ class PlacesUpdater:
             return int(changed_diff_sec)
 
     async def change_show_time_to_date(self) -> None:
-        """Replace a stale ``since HH:MM`` suffix with a date suffix."""
+        """Replace a stale since-time suffix with a since-date suffix."""
         if not self.state.is_attr_blank(ATTR_NATIVE_VALUE) and self.state.get_attr(CONF_SHOW_TIME):
             if self.state.get_attr(CONF_DATE_FORMAT) == "dd/mm":
                 dateformat = "%d/%m"
@@ -1242,9 +1274,9 @@ class PlacesUpdater:
                 .replace(" ", "")[:5]
             )
 
-            cleared_state = clear_since_from_state(self.state.get_attr_safe_str(ATTR_NATIVE_VALUE))
-            suffix = f" (since {mmddstring})"
-            self.state.set_native_value(value=f"{cleared_state[: 255 - len(suffix)]}{suffix}")
+            await self._set_state_with_since(
+                self._state_without_since(), "since_date", date=mmddstring
+            )
             self.state.set_attr(ATTR_SHOW_DATE, True)
             _LOGGER.debug(
                 "(%s) Updating state to show date instead of time since last change",
