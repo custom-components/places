@@ -5087,7 +5087,7 @@ async def test_unchanged_place_text_is_kept(
     show_time: bool,
     expected: str,
 ) -> None:
-    """Re-rendering an unchanged Place neither cuts its text nor reports a new Place.
+    """An unchanged Place keeps its text, and only a new Place is reported.
 
     Args:
         hass (HomeAssistant): Home Assistant runtime with real Places entities.
@@ -5128,3 +5128,11 @@ async def test_unchanged_place_text_is_kept(
     await hass.async_block_till_done()
     assert hass.states.get("sensor.probe").state == expected
     await assert_unchanged_after_move(51.52)
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(_REVERSE_URL, json=_OXFORD_RESPONSE)
+    await _report_tracker(
+        hass, gps_clock, tracker_id, "not_home", {"latitude": 51.6, "longitude": -0.1}
+    )
+    assert len(events) == 2
+    assert events[-1].data["from_state"] == city[:255]
