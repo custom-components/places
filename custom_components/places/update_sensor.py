@@ -738,11 +738,13 @@ class PlacesUpdater:
             placeholders (str): Time or date to insert into the suffix text.
         """
         # Unlike the cached lookup, this also loads a language selected at runtime.
-        # Home Assistant fills keys missing from that language with English.
+        # Home Assistant fills keys missing from that language with English. The English
+        # fallback below covers files replaced by an older Places release before a restart.
         translations = await async_get_translations(
             self._hass, self._hass.config.language, "common", [DOMAIN]
         )
-        text = translations[f"component.{DOMAIN}.common.{translation_key}"]
+        english = "(since {date})" if translation_key == "since_date" else "(since {time})"
+        text = translations.get(f"component.{DOMAIN}.common.{translation_key}", english)
         suffix = f" {text.format(**placeholders)}"
         self.state.set_native_value(f"{state[: 255 - len(suffix)]}{suffix}")
         self.state.set_attr(ATTR_NATIVE_VALUE_WITHOUT_SINCE, state)
