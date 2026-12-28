@@ -5108,15 +5108,23 @@ async def test_unchanged_place_text_is_kept(
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert hass.states.get("sensor.probe").state == expected
+
+    async def assert_unchanged_after_move(latitude: float) -> None:
+        """Look up the same Place again from new coordinates.
+
+        Args:
+            latitude (float): Latitude of the next tracker reading.
+        """
+        lookups = aioclient_mock.call_count
+        await _report_tracker(
+            hass, gps_clock, tracker_id, "not_home", {"latitude": latitude, "longitude": -0.1}
+        )
+        assert aioclient_mock.call_count == lookups + 1
+        assert hass.states.get("sensor.probe").state == expected
+        assert len(events) == 1
+
+    await assert_unchanged_after_move(51.51)
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
     assert hass.states.get("sensor.probe").state == expected
-    assert len(events) == 1
-
-    lookups = aioclient_mock.call_count
-    await _report_tracker(
-        hass, gps_clock, tracker_id, "not_home", {"latitude": 51.51, "longitude": -0.1}
-    )
-    assert aioclient_mock.call_count == lookups + 1
-    assert hass.states.get("sensor.probe").state == expected
-    assert len(events) == 1
+    await assert_unchanged_after_move(51.52)
