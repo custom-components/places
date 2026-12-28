@@ -31,6 +31,7 @@
         },
         "description": "Crea un sensor nuevo\nConsulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
         "data_description": {
+          "date_format": "Solo se usa cuando se muestra la hora de la última actualización. Tras unas 24 horas sin cambios, la fecha sustituye a la hora, por ejemplo '(desde 12/24)' o '(desde 24/12)'.",
           "options": "Consulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
           "extended_attr": "Crea un sensor de diagnóstico de datos extendidos y obtiene los detalles de OSM y los datos de Wikidata sin procesar. Si está deshabilitado, el sensor se elimina y se omiten las consultas adicionales.",
           "use_gps_accuracy": "Hasta que el rastreador de origen informe de una precisión GPS positiva, 0 significa que no se ha informado de la precisión. A partir de entonces, con lecturas de 0 se omite la actualización hasta que se registren cinco desplazamientos consecutivos de más de 10 m cada uno. Con precisión positiva, un desplazamiento inferior al mayor valor entre la precisión GPS y 10 m se considera ausencia de movimiento. Si la entidad rastreada cambia de zona, el umbral es de 10 m."
@@ -175,6 +176,7 @@
         },
         "description": "**Actualizando sensor:&nbsp;{sensor_name}**\nConsulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
         "data_description": {
+          "date_format": "Solo se usa cuando se muestra la hora de la última actualización. Tras unas 24 horas sin cambios, la fecha sustituye a la hora, por ejemplo '(desde 12/24)' o '(desde 24/12)'.",
           "options": "Consulta [Opciones de configuración]({component_config_url}) en GitHub para más detalles",
           "extended_attr": "Crea un sensor de diagnóstico de datos extendidos y obtiene los detalles de OSM y los datos de Wikidata sin procesar. Si está deshabilitado, el sensor se elimina y se omiten las consultas adicionales.",
           "use_gps_accuracy": "Hasta que el rastreador de origen informe de una precisión GPS positiva, 0 significa que no se ha informado de la precisión. A partir de entonces, con lecturas de 0 se omite la actualización hasta que se registren cinco desplazamientos consecutivos de más de 10 m cada uno. Con precisión positiva, un desplazamiento inferior al mayor valor entre la precisión GPS y 10 m se considera ausencia de movimiento. Si la entidad rastreada cambia de zona, el umbral es de 10 m."

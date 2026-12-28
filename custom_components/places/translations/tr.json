@@ -31,6 +31,7 @@
                 },
                 "description": "Yeni bir sensör oluşturun\nAyrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
                 "data_description": {
+                    "date_format": "Yalnızca son güncelleme saati gösterildiğinde kullanılır. Yaklaşık 24 saat değişiklik olmazsa saatin yerini tarih alır, örneğin '(12/24 itibarıyla)' veya '(24/12 itibarıyla)'.",
                     "options": "Ayrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
                     "extended_attr": "Genişletilmiş veri tanılama sensörü oluşturur ve ham OSM ayrıntıları ile Wikidata verilerini çeker. Devre dışı bırakıldığında sensör kaldırılır ve ek sorgular atlanır.",
                     "use_gps_accuracy": "Bir kaynak izleyici pozitif GPS doğruluğu bildirene kadar 0 değeri doğruluğun bildirilmediği anlamına gelir. Bundan sonra 0 okumaları, art arda beş okumanın her biri 10 m'den fazla hareket edene kadar güncellemeyi atlar. Pozitif doğrulukla, GPS doğruluğu ve 10 m'den büyük olanın altındaki hareket sabit sayılır. İzlenen varlık bölge değiştirirse eşik 10 m'dir."
@@ -117,6 +118,7 @@
                 },
                 "description": "**Sensör güncelleniyor:&nbsp;{sensor_name}**\nAyrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
                 "data_description": {
+                    "date_format": "Yalnızca son güncelleme saati gösterildiğinde kullanılır. Yaklaşık 24 saat değişiklik olmazsa saatin yerini tarih alır, örneğin '(12/24 itibarıyla)' veya '(24/12 itibarıyla)'.",
                     "options": "Ayrıntılar için GitHub'daki [Yapılandırma Seçenekleri]({component_config_url}) sayfasına bakın",
                     "extended_attr": "Genişletilmiş veri tanılama sensörü oluşturur ve ham OSM ayrıntıları ile Wikidata verilerini çeker. Devre dışı bırakıldığında sensör kaldırılır ve ek sorgular atlanır.",
                     "use_gps_accuracy": "Bir kaynak izleyici pozitif GPS doğruluğu bildirene kadar 0 değeri doğruluğun bildirilmediği anlamına gelir. Bundan sonra 0 okumaları, art arda beş okumanın her biri 10 m'den fazla hareket edene kadar güncellemeyi atlar. Pozitif doğrulukla, GPS doğruluğu ve 10 m'den büyük olanın altındaki hareket sabit sayılır. İzlenen varlık bölge değiştirirse eşik 10 m'dir."
