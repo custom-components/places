@@ -46,6 +46,7 @@ from custom_components.places.const import (
     ATTR_LONGITUDE_OLD,
     ATTR_MAP_LINK,
     ATTR_NATIVE_VALUE,
+    ATTR_NATIVE_VALUE_WITHOUT_SINCE,
     ATTR_OSM_DETAILS_DICT,
     ATTR_OSM_DICT,
     ATTR_OSM_ID,
@@ -599,6 +600,7 @@ async def test_async_apply_show_time_preserves_aged_date_suffix(
     sensor.attrs[CONF_DATE_FORMAT] = "mm/dd"
     sensor.attrs[ATTR_SHOW_DATE] = True
     sensor.attrs[ATTR_NATIVE_VALUE] = "Library (since 07/08)"
+    sensor.attrs[ATTR_NATIVE_VALUE_WITHOUT_SINCE] = "Library"
     sensor.attrs[ATTR_LAST_CHANGED] = "2026-07-08 08:30:00+00:00"
     monkeypatch.setattr(
         updater,

@@ -79,7 +79,7 @@ from .const import (
     RESET_ATTRIBUTE_LIST,
     UpdateStatus,
 )
-from .helpers import clear_since_from_state, is_float, safe_truncate
+from .helpers import is_float, safe_truncate
 from .location import CoordinatePair, LocationSnapshot, direction_of_travel
 from .osm_client import OSMClient
 from .parse_osm import OSMParser
@@ -715,15 +715,15 @@ class PlacesUpdater:
     def _state_without_since(self) -> str:
         """Return the complete main sensor text without its since suffix.
 
-        The complete text is only kept in memory, and setup rebuilds it when show time
-        is on. Without it, this falls back to removing an English suffix.
+        A suffix is only added together with a record of the complete text, and setup
+        rebuilds restored states, so a state without that record has no suffix.
 
         Returns:
             str: Text before Places shortened it and appended a suffix.
         """
         return self.state.get_attr_safe_str(
             ATTR_NATIVE_VALUE_WITHOUT_SINCE
-        ) or clear_since_from_state(self.state.get_attr_safe_str(ATTR_NATIVE_VALUE))
+        ) or self.state.get_attr_safe_str(ATTR_NATIVE_VALUE)
 
     async def _set_state_with_since(
         self, state: str, translation_key: str, **placeholders: str

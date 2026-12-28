@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 
@@ -25,20 +24,6 @@ def is_float(value: Any) -> bool:
         return False
     else:
         return True
-
-
-def clear_since_from_state(orig_state: str) -> str:
-    """Remove the Places ``(since HH:MM)`` or ``(since MM/DD)`` suffix.
-
-    Args:
-        orig_state (str):
-            Sensor state that may include a trailing ``since`` suffix.
-
-    Returns:
-        str:
-            State string without the generated suffix.
-    """
-    return re.sub(r" \(since \d\d[:/]\d\d\)", "", orig_state)
 
 
 def safe_truncate(val: object | None, max_len: int) -> str:

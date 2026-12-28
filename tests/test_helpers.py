@@ -5,27 +5,7 @@ from __future__ import annotations
 import pytest
 
 from custom_components.places import helpers
-from custom_components.places.helpers import clear_since_from_state, safe_truncate
-
-
-@pytest.mark.parametrize(
-    ("input_str", "expected"),
-    [
-        ("Home (since 12:34)", "Home"),
-        ("Work (since 01/23)", "Work"),
-        ("Elsewhere", "Elsewhere"),
-    ],
-)
-def test_clear_since_from_state_removes_pattern(input_str: str, expected: str) -> None:
-    """Test that clear_since_from_state removes '(since ...)' patterns from strings.
-
-    Args:
-        input_str (str):
-            State string from which a ``(since ...)`` suffix is removed.
-        expected (str):
-            Expected result for this parametrized case.
-    """
-    assert clear_since_from_state(input_str) == expected
+from custom_components.places.helpers import safe_truncate
 
 
 @pytest.mark.parametrize(

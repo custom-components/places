@@ -37,6 +37,7 @@ from custom_components.places.const import (
     ATTR_LONGITUDE,
     ATTR_MAP_LINK,
     ATTR_NATIVE_VALUE,
+    ATTR_NATIVE_VALUE_WITHOUT_SINCE,
     ATTR_OSM_DETAILS_DICT,
     ATTR_OSM_DICT,
     ATTR_PICTURE,
@@ -261,6 +262,7 @@ async def test_coordinator_updates_setting_locally(
     coordinator.set_attr(ATTR_LOCATION_CURRENT, "1.0,2.0")
     coordinator.set_attr(ATTR_NATIVE_VALUE, "Library (since 12:34)")
     coordinator.set_native_value("Library (since 12:34)")
+    coordinator.set_attr(ATTR_NATIVE_VALUE_WITHOUT_SINCE, "Library")
     coordinator.process_display_options = AsyncMock()
     coordinator.publish_update = MagicMock()
     coordinator.async_request_refresh = AsyncMock()

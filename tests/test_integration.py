@@ -5064,7 +5064,9 @@ async def test_since_suffix_follows_server_language(
 
 @pytest.mark.usefixtures("enable_custom_integrations")
 @pytest.mark.parametrize(
-    "city", ["L" * 245, "Bar (dalle 12:00)"], ids=("shortened-to-fit", "ends-like-a-suffix")
+    "city",
+    ["L" * 245, "Bar (dalle 12:00)", "Bar (since 12:00)"],
+    ids=("shortened-to-fit", "ends-like-a-suffix", "ends-like-an-english-suffix"),
 )
 async def test_since_suffix_keeps_unchanged_place_text(
     hass: HomeAssistant,
