@@ -24,6 +24,7 @@ from .config_schema import (
     MAP_ZOOM_MAX,
     MAP_ZOOM_MIN,
     STATE_OPTIONS,
+    regional_date_format,
     user_schema,
 )
 from .const import (
@@ -231,7 +232,11 @@ class PlacesConfigFlow(ConfigFlow, domain=DOMAIN):
             self.hass
         )
         zone_list = get_home_zone_entities(self.hass)
-        data_schema: vol.Schema = user_schema(devicetracker_id_list, zone_list)
+        data_schema: vol.Schema = user_schema(
+            devicetracker_id_list,
+            zone_list,
+            regional_date_format(self.hass.config.country, self.hass.config.language),
+        )
         return self.async_show_form(
             step_id="user",
             data_schema=data_schema,

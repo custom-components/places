@@ -27,7 +27,6 @@ from custom_components.places.const import (
     CONF_EXTENDED_ATTR,
     CONF_SHOW_TIME,
     CONF_USE_GPS,
-    DEFAULT_DATE_FORMAT,
     DEFAULT_DISPLAY_OPTIONS,
     DEFAULT_EXTENDED_ATTR,
     DEFAULT_HOME_ZONE,
@@ -105,6 +104,7 @@ def test_user_schema_sets_expected_defaults() -> None:
     schema = user_schema(
         [{"value": "device.test", "label": "Device Test"}],
         [{"value": "zone.home", "label": "Home Zone"}],
+        "dd/mm",
     )
 
     validated = schema(
@@ -123,7 +123,41 @@ def test_user_schema_sets_expected_defaults() -> None:
     assert validated[CONF_USE_GPS] == DEFAULT_USE_GPS
     assert validated[CONF_EXTENDED_ATTR] == DEFAULT_EXTENDED_ATTR
     assert validated[CONF_SHOW_TIME] == DEFAULT_SHOW_TIME
-    assert validated["date_format"] == DEFAULT_DATE_FORMAT
+    assert validated["date_format"] == "dd/mm"
+
+
+@pytest.mark.parametrize(
+    ("country", "language", "expected"),
+    [
+        ("US", "es", "mm/dd"),
+        ("GB", "en", "dd/mm"),
+        (None, "en", "mm/dd"),
+        (None, "en-GB", "dd/mm"),
+        (None, "it", "dd/mm"),
+    ],
+)
+async def test_user_form_preselects_regional_date_format(
+    mock_hass: MagicMock, country: str | None, language: str, expected: str
+) -> None:
+    """New entries follow the country, or the language when no country is set.
+
+    Args:
+        mock_hass (MagicMock): Mocked Home Assistant runtime.
+        country (str | None): Configured Home Assistant country.
+        language (str): Configured Home Assistant server language.
+        expected (str): Date format preselected in the setup form.
+    """
+    mock_hass.config.country = country
+    mock_hass.config.language = language
+    flow = PlacesConfigFlow()
+    flow.hass = mock_hass
+
+    result = await flow.async_step_user()
+
+    schema = result["data_schema"]
+    assert schema is not None
+    date_format = next(key for key in schema.schema if key == "date_format")
+    assert date_format.default() == expected
 
 
 @pytest.mark.asyncio

@@ -69,6 +69,7 @@ Key | Required | Default | Description |
 `Use GPS Accuracy` | `No` | `True` | Ignore moves smaller than the reported GPS accuracy, with a minimum threshold of 10 m. Active zone changes for people and device trackers use 10 m. After a source reports positive accuracy, Places skips its `0` readings until five consecutive `0` readings each move more than 10 m. Turn off to ignore GPS accuracy. |
 `Extended Attributes` | `No` | `False` | When enabled, this option creates an enabled diagnostic `Extended data` sensor and fetches raw OSM details/Wikidata payloads. When disabled, the sensor is removed and the extra lookups are skipped. The extended sensor's raw attributes are excluded from recorder. |
 `Show Last Updated` | `No` | `False` | Show last updated time at end of state `(since xx:yy)`, in the Home Assistant server language.<br />Refer to [Notes](#notes) |
+`Date Format` | `No` | Based on your Home Assistant country, or language if no country is set | `mm/dd` or `dd/mm`. With `Show Last Updated`, the state shows this date instead of the time once the place has not changed for about 24 hours. |
 
 <details>
 <summary><h3>Advanced Display Options</h3></summary>

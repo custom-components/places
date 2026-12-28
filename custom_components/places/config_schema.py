@@ -18,7 +18,6 @@ from .const import (
     CONF_NAME,
     CONF_SHOW_TIME,
     CONF_USE_GPS,
-    DEFAULT_DATE_FORMAT,
     DEFAULT_DISPLAY_OPTIONS,
     DEFAULT_EXTENDED_ATTR,
     DEFAULT_HOME_ZONE,
@@ -26,6 +25,8 @@ from .const import (
     DEFAULT_MAP_ZOOM,
     DEFAULT_SHOW_TIME,
     DEFAULT_USE_GPS,
+    MONTH_FIRST_COUNTRIES,
+    MONTH_FIRST_LANGUAGES,
 )
 
 MAP_PROVIDER_OPTIONS: list[str] = ["apple", "google", "osm"]
@@ -69,9 +70,27 @@ def select_schema(
     )
 
 
+def regional_date_format(country: str | None, language: str) -> str:
+    """Choose the date format to preselect for a new Places entry.
+
+    Args:
+        country (str | None):
+            Home Assistant country code, or ``None`` when it is not configured.
+        language (str):
+            Home Assistant server language, used when there is no country.
+
+    Returns:
+        str:
+            One of ``DATE_FORMAT_OPTIONS``.
+    """
+    month_first = country in MONTH_FIRST_COUNTRIES if country else language in MONTH_FIRST_LANGUAGES
+    return "mm/dd" if month_first else "dd/mm"
+
+
 def user_schema(
     devicetracker_options: list[selector.SelectOptionDict],
     zone_options: list[selector.SelectOptionDict],
+    date_format: str,
 ) -> vol.Schema:
     """Build the schema used by ``PlacesConfigFlow.async_step_user``.
 
@@ -80,6 +99,8 @@ def user_schema(
             Selectable devicetracker entities.
         zone_options (list[selector.SelectOptionDict]):
             Selectable zone entities.
+        date_format (str):
+            Date format to preselect.
 
     Returns:
         vol.Schema:
@@ -118,7 +139,7 @@ def user_schema(
             vol.Optional(CONF_SHOW_TIME, default=DEFAULT_SHOW_TIME): selector.BooleanSelector(
                 selector.BooleanSelectorConfig()
             ),
-            vol.Optional(CONF_DATE_FORMAT, default=DEFAULT_DATE_FORMAT): select_schema(
+            vol.Optional(CONF_DATE_FORMAT, default=date_format): select_schema(
                 DATE_FORMAT_OPTIONS, custom_value=False
             ),
         }
