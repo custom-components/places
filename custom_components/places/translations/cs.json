@@ -1,5 +1,9 @@
 {
     "title": "Místa: OpenStreetMap senzor",
+    "common": {
+        "since_time": "(od {time})",
+        "since_date": "(od {date})"
+    },
     "config": {
         "error": {
             "unknown": "Neočekávaná chyba",
@@ -27,6 +31,7 @@
                 },
                 "description": "Vytvořte nový senzor\nPodrobnosti najdete v [Možnosti konfigurace]({component_config_url}) na GitHub",
                 "data_description": {
+                    "date_format": "Použije se jen tehdy, když se zobrazuje čas poslední aktualizace. Přibližně po 24 hodinách beze změny nahradí čas datum, například '(od 12/24)' nebo '(od 24/12)'.",
                     "options": "Podrobnosti najdete v [Možnosti konfigurace]({component_config_url}) na GitHub",
                     "extended_attr": "Vytvoří diagnostický senzor Rozšířená data a načte nezpracované podrobnosti OSM a data Wikidata. Když je tato možnost vypnutá, senzor se odstraní a další vyhledávání se přeskočí.",
                     "use_gps_accuracy": "Dokud zdrojový tracker nenahlásí kladnou přesnost GPS, hodnota 0 znamená, že přesnost nebyla hlášena. Poté se aktualizace přeskočí až do pátého měření v řadě s hodnotou 0 a posunem větším než 10 m. Při kladné přesnosti se za pohyb počítá posun alespoň o hodnotu přesnosti GPS nebo 10 m (podle toho, co je větší). Při změně zóny sledované entity je hranice 10 m."
@@ -93,6 +98,7 @@
                 },
                 "description": "**Aktualizuje se senzor:&nbsp;{sensor_name}**\nPodrobnosti najdete v [Možnosti konfigurace]({component_config_url}) na GitHub",
                 "data_description": {
+                    "date_format": "Použije se jen tehdy, když se zobrazuje čas poslední aktualizace. Přibližně po 24 hodinách beze změny nahradí čas datum, například '(od 12/24)' nebo '(od 24/12)'.",
                     "options": "Podrobnosti najdete v [Možnosti konfigurace]({component_config_url}) na GitHub",
                     "extended_attr": "Vytvoří diagnostický senzor Rozšířená data a načte nezpracované podrobnosti OSM a data Wikidata. Když je tato možnost vypnutá, senzor se odstraní a další vyhledávání se přeskočí.",
                     "use_gps_accuracy": "Dokud zdrojový tracker nenahlásí kladnou přesnost GPS, hodnota 0 znamená, že přesnost nebyla hlášena. Poté se aktualizace přeskočí až do pátého měření v řadě s hodnotou 0 a posunem větším než 10 m. Při kladné přesnosti se za pohyb počítá posun alespoň o hodnotu přesnosti GPS nebo 10 m (podle toho, co je větší). Při změně zóny sledované entity je hranice 10 m."

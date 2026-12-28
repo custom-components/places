@@ -25,6 +25,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 import pytest
 
 from custom_components.places.const import (
+    ATTR_COMPLETE_NATIVE_VALUE,
     ATTR_DEVICETRACKER_ZONE,
     ATTR_DEVICETRACKER_ZONE_NAME,
     ATTR_DIRECTION_OF_TRAVEL,
@@ -599,6 +600,7 @@ async def test_async_apply_show_time_preserves_aged_date_suffix(
     sensor.attrs[CONF_DATE_FORMAT] = "mm/dd"
     sensor.attrs[ATTR_SHOW_DATE] = True
     sensor.attrs[ATTR_NATIVE_VALUE] = "Library (since 07/08)"
+    sensor.attrs[ATTR_COMPLETE_NATIVE_VALUE] = "Library"
     sensor.attrs[ATTR_LAST_CHANGED] = "2026-07-08 08:30:00+00:00"
     monkeypatch.setattr(
         updater,
@@ -710,50 +712,32 @@ async def test_check_for_updated_entity_name_uses_latest_coordinator_entity_id(
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("show_time", "expected"),
-    [
-        (True, "TestVal"),
-        (False, False),
-    ],
+    ("complete", "expected"),
+    [("Library and gardens", "Library and gardens"), (None, "Library")],
+    ids=("shortened", "unchanged"),
 )
-async def test_update_previous_state_variants(
+async def test_update_previous_state_uses_complete_text(
     mock_hass: MagicMock,
     mock_config_entry: MockConfigEntry,
     sensor: MockSensor,
-    show_time: bool,
-    expected: object,
+    complete: str | None,
+    expected: str,
 ) -> None:
-    """Parametrized: previous state handling when show-time enabled or disabled.
+    """The previous state is the text from before Places shortened it.
 
     Args:
-        mock_hass (MagicMock):
-            Mocked Home Assistant runtime.
-        mock_config_entry (MockConfigEntry):
-            Places configuration entry used by the test.
-        sensor (MockSensor):
-            Places sensor fixture whose state is asserted.
-        show_time (bool):
-            Whether the state includes a time suffix.
-        expected (object):
-            Expected result for this parametrized case.
+        mock_hass (MagicMock): Mocked Home Assistant runtime.
+        mock_config_entry (MockConfigEntry): Places configuration entry used by the test.
+        sensor (MockSensor): Places sensor fixture whose state is asserted.
+        complete (str | None): Complete text kept with the state, if any.
+        expected (str): Previous state used for comparison.
     """
     updater = PlacesUpdater(mock_hass, mock_config_entry, sensor)
-
-    if show_time:
-        sensor.is_attr_blank.side_effect = lambda k: k != ATTR_NATIVE_VALUE
-        sensor.get_attr.side_effect = lambda k: True if k == CONF_SHOW_TIME else "TestVal"
-        # Use side_effect to keep behaviour consistent with other branches
-        sensor.get_attr_safe_str.side_effect = lambda k: "TestVal" if k == ATTR_NATIVE_VALUE else ""
-    else:
-        sensor.is_attr_blank.side_effect = lambda k: k == ATTR_NATIVE_VALUE
-        sensor.get_attr.side_effect = lambda k: (
-            "PrevStateValue" if k == ATTR_PREVIOUS_STATE else False
-        )
-        sensor.get_attr_safe_str.side_effect = lambda k: (
-            "PrevStateValue" if k in [ATTR_NATIVE_VALUE, ATTR_PREVIOUS_STATE] else ""
-        )
+    sensor.attrs[ATTR_NATIVE_VALUE] = "Library"
+    sensor.attrs[ATTR_COMPLETE_NATIVE_VALUE] = complete
 
     await updater.update_previous_state()
+
     assert sensor.attrs[ATTR_PREVIOUS_STATE] == expected
 
 

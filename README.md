@@ -68,7 +68,8 @@ Key | Required | Default | Description |
 `Language` | `No` |location's local language | Requested<sup>\*</sup> language(s) for state and attributes. Two-Letter language code(s), separated by commas.<br /><sup>\*</sup>Refer to [Notes](#notes) |
 `Use GPS Accuracy` | `No` | `True` | Ignore moves smaller than the reported GPS accuracy, with a minimum threshold of 10 m. Active zone changes for people and device trackers use 10 m. After a source reports positive accuracy, Places skips its `0` readings until five consecutive `0` readings each move more than 10 m. Turn off to ignore GPS accuracy. |
 `Extended Attributes` | `No` | `False` | When enabled, this option creates an enabled diagnostic `Extended data` sensor and fetches raw OSM details/Wikidata payloads. When disabled, the sensor is removed and the extra lookups are skipped. The extended sensor's raw attributes are excluded from recorder. |
-`Show Last Updated` | `No` | `False` | Show last updated time at end of state `(since xx:yy)` |
+`Show Last Updated` | `No` | `False` | Show last updated time at end of state `(since xx:yy)`, in the Home Assistant server language.<br />Refer to [Notes](#notes) |
+`Date Format` | `No` | Based on your Home Assistant country, or language if no country is set | `mm/dd` or `dd/mm`. With `Show Last Updated`, the state shows this date instead of the time once the place has not changed for about 24 hours. |
 
 <details>
 <summary><h3>Advanced Display Options</h3></summary>
@@ -248,6 +249,7 @@ Example automation:
 * The map link that gets generated for Google, Apple or OpenStreetMaps has a push pin marking the users location. Note that when opening the Apple link on a non-Apple device, it will open in Google Maps.
 * When no `language` value is given, default language will be in the location's local language. When a comma-separated list of languages is provided - the component will attempt to fill each address field in desired languages by order.
 * Translations are partial in OpenStreetMap database. For each field, if a translation is missing in first requested language it will be resolved with a language following in the provided list, defaulting to local language if no matching translations were found for the list.
+* The `Show Last Updated` suffix uses the language set in Home Assistant under Settings > System > General, for example `(desde xx:yy)` in Spanish. It is in English when Places has no translation for that language. The Places `Language` option and the language of your user profile do not affect it. Automations and templates that look for `(since` in the state only match when the suffix is in English. An existing suffix keeps its old language until Places next writes it, for example when the place changes, when the time turns into a date, or when Places is reloaded or Home Assistant restarts.
 * To enable debug logging for this component, add the following to your `configuration.yaml` file
 
 ```yaml

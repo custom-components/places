@@ -4981,3 +4981,158 @@ async def test_forgetting_count_starts_again_after_restart(
     await _report_zero_readings(hass, gps_clock, [52.4])
     assert aioclient_mock.call_count == lookups_after_restart + 1
     assert hass.states.get("sensor.probe").state == "Colchester"
+
+
+@pytest.mark.usefixtures("enable_custom_integrations")
+async def test_since_suffix_follows_server_language(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    gps_clock: dict[str, datetime],
+) -> None:
+    """The suffix uses the server language and never stacks on one in another language.
+
+    Args:
+        hass (HomeAssistant): Home Assistant runtime with real Places entities.
+        aioclient_mock (AiohttpClientMocker): Mocked OpenStreetMap reverse lookups.
+        gps_clock (dict[str, datetime]): Mutable Update clock.
+    """
+    tracker_id = "device_tracker.probe"
+    aioclient_mock.get(_REVERSE_URL, json={**_LONDON_RESPONSE, "address": {"city": "London"}})
+    entry = _gps_entry(hass, tracker_id)
+    hass.config_entries.async_update_entry(
+        entry, data={**entry.data, CONF_SHOW_TIME: True, CONF_DATE_FORMAT: "dd/mm"}
+    )
+    # Earlier versions saved an English suffix without recording it separately.
+    await PlacesStorage(hass, entry.entry_id, "Probe").async_save(
+        {
+            ATTR_NATIVE_VALUE: "London (since 11:00)",
+            ATTR_CITY: "London",
+            ATTR_DEVICETRACKER_ZONE: "not_home",
+            ATTR_LAST_CHANGED: "2026-11-24 11:00:00+00:00",
+            ATTR_LATITUDE: 51.5,
+            ATTR_LONGITUDE: -0.1,
+        }
+    )
+    hass.states.async_set(tracker_id, "not_home", {"latitude": 51.5, "longitude": -0.1})
+    events = async_capture_events(hass, EVENT_TYPE)
+
+    def main_state() -> str:
+        """Return the published main sensor state.
+
+        Returns:
+            str: Current Place text.
+        """
+        state = hass.states.get("sensor.probe")
+        assert state is not None
+        return state.state
+
+    await hass.config.async_update(language="it")
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert main_state() == "London (dalle 11:00)"
+
+    # The Italian state ages into a date after the server language changes.
+    await hass.config.async_update(language="es")
+    gps_clock["now"] += timedelta(days=1)
+    await _report_tracker(
+        hass, gps_clock, tracker_id, "not_home", {"latitude": 51.50001, "longitude": -0.1}
+    )
+    assert main_state() == "London (desde 24/11)"
+
+    # An unchanged Place text is still recognized behind the translated suffix.
+    lookups = aioclient_mock.call_count
+    await _report_tracker(
+        hass, gps_clock, tracker_id, "not_home", {"latitude": 51.51, "longitude": -0.1}
+    )
+    assert aioclient_mock.call_count == lookups + 1
+    assert main_state() == "London (desde 24/11)"
+    assert not events
+
+    # Rebuilt Place text replaces the text kept from before the suffix was added.
+    coordinator: PlacesUpdateCoordinator = entry.runtime_data
+    await coordinator.async_update_setting(CONF_DISPLAY_OPTIONS, "zone_name")
+    assert main_state() == "not_home (desde 24/11)"
+    await coordinator.async_update_setting(CONF_DISPLAY_OPTIONS, "city")
+
+    # Places has no German text, so Home Assistant supplies the English suffix.
+    await hass.config.async_update(language="de")
+    await coordinator.async_update_setting(CONF_SHOW_TIME, value=False)
+    assert main_state() == "London"
+    await coordinator.async_update_setting(CONF_SHOW_TIME, value=True)
+    assert main_state() == "London (since 24/11)"
+
+
+@pytest.mark.usefixtures("enable_custom_integrations")
+@pytest.mark.parametrize(
+    ("city", "show_time", "expected"),
+    [
+        ("L" * 245, True, f"{'L' * 241} (dalle 12:00)"),
+        ("L" * 300, False, "L" * 255),
+        ("Bar (dalle 12:00)", True, "Bar (dalle 12:00) (dalle 12:00)"),
+        ("Bar (since 12:00)", True, "Bar (since 12:00) (dalle 12:00)"),
+    ],
+    ids=(
+        "shortened-to-fit",
+        "shortened-without-suffix",
+        "ends-like-a-suffix",
+        "ends-like-an-english-suffix",
+    ),
+)
+async def test_unchanged_place_text_is_kept(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    gps_clock: dict[str, datetime],
+    city: str,
+    *,
+    show_time: bool,
+    expected: str,
+) -> None:
+    """An unchanged Place keeps its text, and only a new Place is reported.
+
+    Args:
+        hass (HomeAssistant): Home Assistant runtime with real Places entities.
+        aioclient_mock (AiohttpClientMocker): Mocked OpenStreetMap reverse lookups.
+        gps_clock (dict[str, datetime]): Mutable Update clock.
+        city (str): Place text that is too long to show or resembles a suffix.
+        show_time (bool): Whether the state includes a suffix.
+        expected (str): Main sensor state that stays the same throughout.
+    """
+    tracker_id = "device_tracker.probe"
+    aioclient_mock.get(_REVERSE_URL, json={**_LONDON_RESPONSE, "address": {"city": city}})
+    entry = _gps_entry(hass, tracker_id)
+    hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_SHOW_TIME: show_time})
+    hass.states.async_set(tracker_id, "not_home", {"latitude": 51.5, "longitude": -0.1})
+    await hass.config.async_update(language="it")
+    events = async_capture_events(hass, EVENT_TYPE)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.probe").state == expected
+
+    async def assert_unchanged_after_move(latitude: float) -> None:
+        """Look up the same Place again from new coordinates.
+
+        Args:
+            latitude (float): Latitude of the next tracker reading.
+        """
+        lookups = aioclient_mock.call_count
+        await _report_tracker(
+            hass, gps_clock, tracker_id, "not_home", {"latitude": latitude, "longitude": -0.1}
+        )
+        assert aioclient_mock.call_count == lookups + 1
+        assert hass.states.get("sensor.probe").state == expected
+        assert len(events) == 1
+
+    await assert_unchanged_after_move(51.51)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.probe").state == expected
+    await assert_unchanged_after_move(51.52)
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(_REVERSE_URL, json=_OXFORD_RESPONSE)
+    await _report_tracker(
+        hass, gps_clock, tracker_id, "not_home", {"latitude": 51.6, "longitude": -0.1}
+    )
+    assert len(events) == 2
+    assert events[-1].data["from_state"] == city[:255]

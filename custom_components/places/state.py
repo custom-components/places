@@ -14,6 +14,7 @@ from .advanced_options import AdvancedOptionsParser
 from .attributes import PlacesAttributes
 from .basic_options import BasicOptionsParser
 from .const import (
+    ATTR_COMPLETE_NATIVE_VALUE,
     ATTR_DEVICETRACKER_ZONE,
     ATTR_DEVICETRACKER_ZONE_ID,
     ATTR_DEVICETRACKER_ZONE_NAME,
@@ -353,6 +354,7 @@ class PlacesState:
     async def process_display_options(self) -> None:
         """Render configured display options into the native value."""
         self.clear_attr(ATTR_NATIVE_VALUE)
+        self.clear_attr(ATTR_COMPLETE_NATIVE_VALUE)
         source = self.get_attr_safe_str(ATTR_DISPLAY_OPTIONS)
         parsed = parse_display_options(source)
         display_options = (

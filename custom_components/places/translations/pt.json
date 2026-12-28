@@ -1,5 +1,9 @@
 {
     "title": "Places: sensor OpenStreetMap",
+    "common": {
+        "since_time": "(desde {time})",
+        "since_date": "(desde {date})"
+    },
     "config": {
         "error": {
             "unknown": "Erro inesperado",
@@ -27,6 +31,7 @@
                 },
                 "description": "Criar um novo sensor\nConsulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
                 "data_description": {
+                    "date_format": "Só é utilizado quando a hora da última atualização é mostrada. Após cerca de 24 horas sem alterações, a data substitui a hora, por exemplo '(desde 12/24)' ou '(desde 24/12)'.",
                     "options": "Consulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
                     "extended_attr": "Cria um sensor de diagnóstico Dados alargados e obtém os detalhes brutos do OSM e os dados do Wikidata. Quando está desativado, o sensor é removido e as pesquisas adicionais não são feitas.",
                     "use_gps_accuracy": "Até um rastreador de origem indicar uma precisão de GPS positiva, 0 significa que a precisão não foi indicada. A partir daí, as leituras com 0 não fazem a atualização até haver cinco seguidas que se desloquem, cada uma, mais de 10 m. Com precisão positiva, um movimento inferior ao maior valor entre a precisão do GPS e 10 m conta como parado. Se a entidade seguida mudar de zona, o limite é de 10 m."
@@ -171,6 +176,7 @@
                 },
                 "description": "**A atualizar o sensor:&nbsp;{sensor_name}**\nConsulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
                 "data_description": {
+                    "date_format": "Só é utilizado quando a hora da última atualização é mostrada. Após cerca de 24 horas sem alterações, a data substitui a hora, por exemplo '(desde 12/24)' ou '(desde 24/12)'.",
                     "options": "Consulta as [Opções de configuração]({component_config_url}) no GitHub para mais detalhes",
                     "extended_attr": "Cria um sensor de diagnóstico Dados alargados e obtém os detalhes brutos do OSM e os dados do Wikidata. Quando está desativado, o sensor é removido e as pesquisas adicionais não são feitas.",
                     "use_gps_accuracy": "Até um rastreador de origem indicar uma precisão de GPS positiva, 0 significa que a precisão não foi indicada. A partir daí, as leituras com 0 não fazem a atualização até haver cinco seguidas que se desloquem, cada uma, mais de 10 m. Com precisão positiva, um movimento inferior ao maior valor entre a precisão do GPS e 10 m conta como parado. Se a entidade seguida mudar de zona, o limite é de 10 m."

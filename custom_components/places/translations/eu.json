@@ -1,5 +1,9 @@
 {
   "title": "Places: OpenStreetMap sentsorea",
+  "common": {
+    "since_time": "(noiztik: {time})",
+    "since_date": "(noiztik: {date})"
+  },
   "config": {
     "error": {
       "unknown": "Ustekabeko errorea",
@@ -22,11 +26,12 @@
           "language": "Hizkuntza (aukerakoa)",
           "use_gps_accuracy": "Erabili GPSaren zehaztasuna",
           "extended_attr": "Gaitu atributu hedatuak",
-          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(since xx:yy)'",
+          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(noiztik: xx:yy)'",
           "date_format": "Egoeraren amaieran erakutsiko den data-formatua, >24h aldatu ez denean"
         },
         "description": "Sortu sentsore berri bat\nIkus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
         "data_description": {
+          "date_format": "Azken eguneratzearen ordua erakusten denean bakarrik erabiltzen da. Aldaketarik gabeko 24 ordu inguru igarotakoan, datak ordua ordezkatzen du, adibidez '(noiztik: 12/24)' edo '(noiztik: 24/12)'.",
           "options": "Ikus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
           "extended_attr": "Sortu datu hedatuen diagnostiko-sentsore bat eta eskuratu OSM xehetasun / Wikidata datu gordinak. Desgaituta dagoenean, sentsorea kendu egiten da eta bilaketa gehigarriak saltatu egiten dira.",
           "use_gps_accuracy": "Jatorrizko jarraipen-entitate batek GPSaren zehaztasun-balio positibo bat jakinarazi arte, 0 balioak esan nahi du zehaztasunik ez dela jakinarazi. Hortik aurrera, 0 balioko irakurketetan ez da eguneratzen, harik eta jarraian bost irakurketatan bakoitzean 10 m baino gehiagoko desplazamendua gertatu arte. Zehaztasun positiboarekin, GPSaren zehaztasunaren eta 10 m-ren arteko balio handiena baino desplazamendu txikiagoa mugimendurik gabekotzat hartzen da. Jarraitutako entitatea zonaz aldatzen bada, atalasea 10 m da."
@@ -166,11 +171,12 @@
           "language": "Hizkuntza (aukerakoa)",
           "use_gps_accuracy": "Erabili GPSaren zehaztasuna",
           "extended_attr": "Gaitu atributu hedatuak",
-          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(since xx:yy)'",
+          "show_time": "Erakutsi azken eguneratzearen ordua egoeraren amaieran '(noiztik: xx:yy)'",
           "date_format": "Egoeraren amaieran erakutsiko den data-formatua, >24h aldatu ez denean"
         },
         "description": "**Sentsorea eguneratzen:&nbsp;{sensor_name}**\nIkus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
         "data_description": {
+          "date_format": "Azken eguneratzearen ordua erakusten denean bakarrik erabiltzen da. Aldaketarik gabeko 24 ordu inguru igarotakoan, datak ordua ordezkatzen du, adibidez '(noiztik: 12/24)' edo '(noiztik: 24/12)'.",
           "options": "Ikus [Konfigurazio-aukerak]({component_config_url}) GitHub-en xehetasunak ezagutzeko",
           "extended_attr": "Sortu datu hedatuen diagnostiko-sentsore bat eta eskuratu OSM xehetasun / Wikidata datu gordinak. Desgaituta dagoenean, sentsorea kendu egiten da eta bilaketa gehigarriak saltatu egiten dira.",
           "use_gps_accuracy": "Jatorrizko jarraipen-entitate batek GPSaren zehaztasun-balio positibo bat jakinarazi arte, 0 balioak esan nahi du zehaztasunik ez dela jakinarazi. Hortik aurrera, 0 balioko irakurketetan ez da eguneratzen, harik eta jarraian bost irakurketatan bakoitzean 10 m baino gehiagoko desplazamendua gertatu arte. Zehaztasun positiboarekin, GPSaren zehaztasunaren eta 10 m-ren arteko balio handiena baino desplazamendu txikiagoa mugimendurik gabekotzat hartzen da. Jarraitutako entitatea zonaz aldatzen bada, atalasea 10 m da."

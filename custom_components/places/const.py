@@ -35,6 +35,39 @@ DEFAULT_MAP_ZOOM = 18
 DEFAULT_DISPLAY_OPTIONS = "zone_name, place"
 DEFAULT_SHOW_TIME = False
 DEFAULT_DATE_FORMAT = "mm/dd"
+# Countries, and the Home Assistant languages in MONTH_FIRST_LANGUAGES, that usually write
+# the month before the day, including in year-first formats. Hand-picked, using the Unicode
+# CLDR month-day patterns as a guide.
+MONTH_FIRST_COUNTRIES = frozenset(
+    {
+        "AF",
+        "AS",
+        "BT",
+        "CA",
+        "CN",
+        "GU",
+        "HU",
+        "IR",
+        "JP",
+        "KP",
+        "KR",
+        "LT",
+        "MH",
+        "MN",
+        "MP",
+        "PA",
+        "PH",
+        "PR",
+        "TW",
+        "UM",
+        "US",
+        "VI",
+        "ZA",
+    }
+)
+MONTH_FIRST_LANGUAGES = frozenset(
+    {"en", "eo", "eu", "fa", "hu", "ja", "ko", "lt", "zh-Hans", "zh-Hant"}
+)
 DEFAULT_USE_GPS = True
 
 OSM_CACHE = "osm_cache"
@@ -116,6 +149,7 @@ ATTR_LONGITUDE = "longitude"
 ATTR_LONGITUDE_OLD = "previous_longitude"
 ATTR_MAP_LINK = "map_link"
 ATTR_NATIVE_VALUE = "native_value"
+ATTR_COMPLETE_NATIVE_VALUE = "complete_native_value"
 ATTR_DISPLAY_OPTIONS = "display_options"
 ATTR_OSM_DETAILS_DICT = "osm_details_dict"
 ATTR_OSM_DICT = "osm_dict"
