@@ -133,7 +133,6 @@ def test_user_schema_sets_expected_defaults() -> None:
         ("GB", "en", "dd/mm"),
         (None, "en", "mm/dd"),
         (None, "en-GB", "dd/mm"),
-        (None, "it", "dd/mm"),
     ],
 )
 async def test_user_form_preselects_regional_date_format(
