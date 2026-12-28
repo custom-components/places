@@ -28,6 +28,7 @@ from homeassistant.helpers.translation import async_get_translations
 
 from .basic_options import BasicOptionsParser
 from .const import (
+    ATTR_COMPLETE_NATIVE_VALUE,
     ATTR_DEVICETRACKER_ZONE,
     ATTR_DEVICETRACKER_ZONE_ID,
     ATTR_DEVICETRACKER_ZONE_NAME,
@@ -52,7 +53,6 @@ from .const import (
     ATTR_LONGITUDE_OLD,
     ATTR_MAP_LINK,
     ATTR_NATIVE_VALUE,
-    ATTR_NATIVE_VALUE_WITHOUT_SINCE,
     ATTR_OSM_DETAILS_DICT,
     ATTR_OSM_DICT,
     ATTR_OSM_ID,
@@ -266,12 +266,10 @@ class PlacesUpdater:
             current_time: str = f"{now.hour:02}:{now.minute:02}"
             if self.state.get_attr(CONF_SHOW_TIME):
                 await self._set_state_with_since(
-                    self._state_without_since(), "since_time", time=current_time
+                    self._complete_state(), "since_time", time=current_time
                 )
             else:
-                self.state.set_native_value(
-                    value=self.state.get_attr_safe_str(ATTR_NATIVE_VALUE)[:255]
-                )
+                self._set_state(self._complete_state())
             _LOGGER.info(
                 "(%s) New State: %s",
                 self.state.get_attr(CONF_NAME),
@@ -375,10 +373,7 @@ class PlacesUpdater:
 
     async def update_previous_state(self) -> None:
         """Store the previous rendered state before recalculating the sensor."""
-        if not self.state.is_attr_blank(ATTR_NATIVE_VALUE) and self.state.get_attr(CONF_SHOW_TIME):
-            self.state.set_attr(ATTR_PREVIOUS_STATE, self._state_without_since())
-        else:
-            self.state.set_attr(ATTR_PREVIOUS_STATE, self.state.get_attr(ATTR_NATIVE_VALUE))
+        self.state.set_attr(ATTR_PREVIOUS_STATE, self._complete_state())
 
     async def update_old_coordinates(self) -> None:
         """Snapshot current coordinates as old coordinates before replacement."""
@@ -712,26 +707,36 @@ class PlacesUpdater:
             self.state.get_attr(ATTR_MAP_LINK),
         )
 
-    def _state_without_since(self) -> str:
-        """Return the complete main sensor text without its since suffix.
+    def _complete_state(self) -> str:
+        """Return the main sensor text before it was shortened or given a since suffix.
 
-        A suffix is only added together with a record of the complete text, and setup
-        rebuilds restored states, so a state without that record has no suffix.
+        Every shortened or suffixed state is set together with its complete text, and
+        setup rebuilds restored states, so a state without that text is unchanged.
 
         Returns:
             str: Text before Places shortened it and appended a suffix.
         """
         return self.state.get_attr_safe_str(
-            ATTR_NATIVE_VALUE_WITHOUT_SINCE
+            ATTR_COMPLETE_NATIVE_VALUE
         ) or self.state.get_attr_safe_str(ATTR_NATIVE_VALUE)
+
+    def _set_state(self, state: str, suffix: str = "") -> None:
+        """Set the main sensor state, shortened to fit, and keep its complete text.
+
+        The complete text is kept, so a later language change or a shortened state does
+        not affect how the suffix is replaced or how Places are compared.
+
+        Args:
+            state (str): Complete state text without a suffix.
+            suffix (str): Text to append, including its leading space.
+        """
+        self.state.set_native_value(f"{state[: 255 - len(suffix)]}{suffix}" or None)
+        self.state.set_attr(ATTR_COMPLETE_NATIVE_VALUE, state)
 
     async def _set_state_with_since(
         self, state: str, translation_key: str, **placeholders: str
     ) -> None:
         """Set the main sensor state with a since suffix in the server language.
-
-        The complete text is kept, so a later language change or a shortened state does
-        not affect how the suffix is replaced or how Places are compared.
 
         Args:
             state (str): State text without a suffix, shortened if needed to fit.
@@ -746,13 +751,11 @@ class PlacesUpdater:
         )
         english = "(since {date})" if translation_key == "since_date" else "(since {time})"
         text = translations.get(f"component.{DOMAIN}.common.{translation_key}", english)
-        suffix = f" {text.format(**placeholders)}"
-        self.state.set_native_value(f"{state[: 255 - len(suffix)]}{suffix}")
-        self.state.set_attr(ATTR_NATIVE_VALUE_WITHOUT_SINCE, state)
+        self._set_state(state, f" {text.format(**placeholders)}")
 
     async def async_apply_show_time(self) -> None:
         """Apply the configured last-updated suffix to existing sensor state."""
-        state = self._state_without_since()
+        state = self._complete_state()
         if self.state.get_attr(CONF_SHOW_TIME) and state:
             now = await self.get_current_time()
             changed_at = now
@@ -786,8 +789,7 @@ class PlacesUpdater:
                 state, "since_time", time=f"{changed_at.hour:02}:{changed_at.minute:02}"
             )
         else:
-            self.state.set_native_value(state[:255] or None)
-            self.state.clear_attr(ATTR_NATIVE_VALUE_WITHOUT_SINCE)
+            self._set_state(state)
         self.state.set_attr(ATTR_SHOW_DATE, False)
         _LOGGER.debug(
             "(%s) Show-time applied, New State: %s",
@@ -1279,9 +1281,7 @@ class PlacesUpdater:
                 .replace(" ", "")[:5]
             )
 
-            await self._set_state_with_since(
-                self._state_without_since(), "since_date", date=mmddstring
-            )
+            await self._set_state_with_since(self._complete_state(), "since_date", date=mmddstring)
             self.state.set_attr(ATTR_SHOW_DATE, True)
             _LOGGER.debug(
                 "(%s) Updating state to show date instead of time since last change",

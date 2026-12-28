@@ -5064,15 +5064,28 @@ async def test_since_suffix_follows_server_language(
 
 @pytest.mark.usefixtures("enable_custom_integrations")
 @pytest.mark.parametrize(
-    "city",
-    ["L" * 245, "Bar (dalle 12:00)", "Bar (since 12:00)"],
-    ids=("shortened-to-fit", "ends-like-a-suffix", "ends-like-an-english-suffix"),
+    ("city", "show_time", "expected"),
+    [
+        ("L" * 245, True, f"{'L' * 241} (dalle 12:00)"),
+        ("L" * 300, False, "L" * 255),
+        ("Bar (dalle 12:00)", True, "Bar (dalle 12:00) (dalle 12:00)"),
+        ("Bar (since 12:00)", True, "Bar (since 12:00) (dalle 12:00)"),
+    ],
+    ids=(
+        "shortened-to-fit",
+        "shortened-without-suffix",
+        "ends-like-a-suffix",
+        "ends-like-an-english-suffix",
+    ),
 )
-async def test_since_suffix_keeps_unchanged_place_text(
+async def test_unchanged_place_text_is_kept(
     hass: HomeAssistant,
     aioclient_mock: AiohttpClientMocker,
     gps_clock: dict[str, datetime],
     city: str,
+    *,
+    show_time: bool,
+    expected: str,
 ) -> None:
     """Re-rendering an unchanged Place neither cuts its text nor reports a new Place.
 
@@ -5080,16 +5093,17 @@ async def test_since_suffix_keeps_unchanged_place_text(
         hass (HomeAssistant): Home Assistant runtime with real Places entities.
         aioclient_mock (AiohttpClientMocker): Mocked OpenStreetMap reverse lookups.
         gps_clock (dict[str, datetime]): Mutable Update clock.
-        city (str): Place text that is too long for the suffix or resembles one.
+        city (str): Place text that is too long to show or resembles a suffix.
+        show_time (bool): Whether the state includes a suffix.
+        expected (str): Main sensor state that stays the same throughout.
     """
     tracker_id = "device_tracker.probe"
     aioclient_mock.get(_REVERSE_URL, json={**_LONDON_RESPONSE, "address": {"city": city}})
     entry = _gps_entry(hass, tracker_id)
-    hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_SHOW_TIME: True})
+    hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_SHOW_TIME: show_time})
     hass.states.async_set(tracker_id, "not_home", {"latitude": 51.5, "longitude": -0.1})
     await hass.config.async_update(language="it")
     events = async_capture_events(hass, EVENT_TYPE)
-    expected = f"{city[:241]} (dalle 12:00)"
 
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
