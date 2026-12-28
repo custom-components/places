@@ -9,8 +9,8 @@
 | custom\_components/places/attributes.py        |       65 |        5 |       26 |        2 |     92% |65-\>exit, 126-127, 150-151, 212 |
 | custom\_components/places/basic\_options.py    |       93 |        3 |       38 |        2 |     96% |304-305, 334 |
 | custom\_components/places/button.py            |       18 |        0 |        0 |        0 |    100% |           |
-| custom\_components/places/config\_flow.py      |       95 |        0 |       46 |        1 |     99% |   88-\>84 |
-| custom\_components/places/config\_schema.py    |       21 |        0 |        0 |        0 |    100% |           |
+| custom\_components/places/config\_flow.py      |       97 |        0 |       46 |        1 |     99% |   89-\>85 |
+| custom\_components/places/config\_schema.py    |       28 |        1 |        2 |        1 |     93% |       111 |
 | custom\_components/places/const.py             |      118 |        0 |        0 |        0 |    100% |           |
 | custom\_components/places/coordinator.py       |      308 |       17 |       86 |       13 |     92% |212, 318-324, 426-427, 448-\>451, 466, 523-\>525, 533, 535-\>550, 571, 574, 594, 606, 637 |
 | custom\_components/places/display\_options.py  |      150 |        0 |       46 |        1 |     99% | 217-\>219 |
@@ -29,7 +29,7 @@
 | custom\_components/places/text.py              |       24 |        0 |        0 |        0 |    100% |           |
 | custom\_components/places/tracker.py           |      100 |        0 |       20 |        0 |    100% |           |
 | custom\_components/places/update\_sensor.py    |      513 |       15 |      204 |       15 |     96% |195, 347, 463-\>exit, 464-\>466, 466-\>exit, 774, 775-\>777, 779-783, 900, 923-\>exit, 943-\>exit, 1059-\>1070, 1158, 1253, 1254-\>1264, 1256-1262, 1266-1268, 1273-\>exit |
-| **TOTAL**                                      | **2568** |   **64** |  **774** |   **56** | **96%** |           |
+| **TOTAL**                                      | **2577** |   **65** |  **776** |   **57** | **96%** |           |
 
 
 ## Setup coverage badge
