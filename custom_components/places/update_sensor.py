@@ -715,7 +715,8 @@ class PlacesUpdater:
     def _state_without_since(self) -> str:
         """Return the complete main sensor text without its since suffix.
 
-        States saved by earlier versions only have the text with an English suffix.
+        The complete text is only kept in memory, and setup rebuilds it when show time
+        is on. Without it, this falls back to removing an English suffix.
 
         Returns:
             str: Text before Places shortened it and appended a suffix.

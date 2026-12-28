@@ -35,10 +35,9 @@ DEFAULT_MAP_ZOOM = 18
 DEFAULT_DISPLAY_OPTIONS = "zone_name, place"
 DEFAULT_SHOW_TIME = False
 DEFAULT_DATE_FORMAT = "mm/dd"
-# Countries, and the Home Assistant languages in MONTH_FIRST_LANGUAGES, that write the
-# month before the day. This is a selection based on the Unicode CLDR month-day pattern of
-# each country's main language. Year-first formats are included. Countries whose pattern is
-# only a generic default, or whose co-official language differs, are left out.
+# Countries, and the Home Assistant languages in MONTH_FIRST_LANGUAGES, that usually write
+# the month before the day, including in year-first formats. Hand-picked, using the Unicode
+# CLDR month-day patterns as a guide.
 MONTH_FIRST_COUNTRIES = frozenset(
     {
         "AF",
